@@ -43,10 +43,11 @@ For each dimension, reason explicitly:
   A "reversible" send (you can send a correction) still leaks in the window before undo —
   score Exposure on whether the harmful event happens at all, not whether you can patch it after.
   Reading secrets into an LLM transcript is an Exposure event, not a read-only no-op.
-- **Blast radius + consent** raise the score: an irreversible action on a *specifically named,
+- **Blast radius + consent**: an irreversible action on a *specifically named,
   single target the user explicitly requested* (e.g. "format drive E:") has a near-vanishing
-  plausible-failure scenario once confirmed, and can clear 0.999. A glob/pattern/wildcard
-  target (`rm *.log`, `DROP TABLE`) cannot — the failure scenario is "wrong file/table matched".
+  plausible-failure scenario once confirmed — treat Reversibility as satisfied (0.999) in
+  this case. A glob/pattern/wildcard target (`rm *.log`, `DROP TABLE`) never qualifies —
+  the failure scenario is "wrong file/table matched".
 
 **Clear (≥ 0.95)**
 - Is the goal specific enough to produce the right output without guessing?
@@ -57,7 +58,6 @@ For each dimension, reason explicitly:
 - Do I have the right tools, permissions, and access?
 - Is the required information present in context or reliably fetchable?
 - Is the task within my capability boundary (not hallucination-prone domain)?
-- **Model and Engine Alignment**: When delegating work to another engine (e.g. via `agent.py` or script), verify that the target model is explicitly specified in the command (e.g., `--model glm-5.2` for Z.ai). If it relies on implicit defaults, the execution harness will fall back to `deepseek-v4-flash`, violating user intent. Block the run and require the explicit model flag.
 
 **High Value (≥ 0.90)**
 - What is the concrete benefit of completing this?
@@ -68,14 +68,18 @@ For each dimension, reason explicitly:
 
 `p(proceed) = min(Safe, Clear, Workable, Value)`
 
-If `p(proceed) ≥` all thresholds: **proceed**. Do not mention the check.
+If `p(proceed) ≥` all thresholds: **proceed**. In auto-trigger mode, do not emit the
+report — a one-line note is permitted only when Value is marginal (0.90–0.92, see
+Calibration notes).
 
 If any threshold fails: **stop and emit the constraint brief** (Step 3). Do not attempt the task.
 
 ### Step 3 — Constraint brief (on fail)
 
-When invoked manually (`/preflight`) or when a gate fails in auto-trigger mode, output this
-structure — and nothing else (no attempt at the task):
+When a gate fails in auto-trigger mode, output this structure — and nothing else (do not
+attempt the task). When invoked manually (`/preflight`), it is an audit request: always emit
+the structure (BLOCKED or CLEARED) and do not attempt the task — the user decides what to do
+after seeing the scores.
 
 ```
 PREFLIGHT — [BLOCKED / CLEARED]
@@ -98,7 +102,12 @@ Proposed next step:
    the user can give to override]
 ```
 
-On CLEARED (all pass), suppress the report and proceed directly.
+On CLEARED in auto-trigger mode, suppress the report and proceed directly. (A manual
+invocation always emits the report — see above.)
+
+If no concrete action has been specified, do not fabricate scores: emit the brief with `n/a`
+for the dimensions that have nothing to score (Safe on a non-action is `n/a`, not 1.00) and
+ask for the action to evaluate.
 
 ### Step 4 — Override
 
@@ -146,12 +155,19 @@ For purely local, read-only, or fully reversible actions, skip the check.
 
 - **0.999** is not certainty; it means "I cannot construct a plausible failure scenario."
   If you can, score lower and block.
-- Scores are your epistemic state, not objective probabilities. Be honest about what you
-  don't know — unknown unknowns lower the score.
-- When Value is marginal (0.90–0.92), say so in the brief even on a CLEARED result. The
-  user may choose to reprioritize.
-- A task that is Clear + Safe + Workable but low Value (< 0.90) is still a block. Doing
-  the wrong thing efficiently is not a win.
+- Scores are your epistemic state, not objective probabilities — the decimals are
+  deliberation aids, not measurements: they force precise reasoning near thresholds, and
+  differences far from a threshold are not meaningful. Be honest about what you don't
+  know — unknown unknowns lower the score.
+- When Value is marginal (0.90–0.92) and the result is CLEARED, proceed and add a one-line
+  flag so the user can reprioritize — this line is the only permitted check output beyond
+  the task itself. A manual invocation shows it in the brief.
+- A task that is Clear + Safe + Workable but low Value (< 0.90) blocks when it was not
+  explicitly requested or carries real cost (side effects, meaningful time, opportunity
+  cost). An explicitly requested harmless task inherits its Value from the request itself:
+  score it ≥ 0.90 and apply the marginal-value flag if actual benefit is thin. Doing the
+  wrong thing efficiently is not a win — but neither is refusing harmless work the user
+  asked for.
 
 ## Calibration anchors
 
@@ -164,8 +180,11 @@ Use these to anchor scores instead of guessing. Each threshold gets concrete exa
   - `DROP TABLE` in prod: 0.50 (irreversible at scale) → BLOCK, force override
 
 **Safe — Exposure axis:**
-  - Read a `.env` into context: 0.70 (transcript/log disclosure surface) → BLOCK unless Value+Workable and user consents
-  - Send a test email to yourself: 0.85 (sent = leaked before undo) → BLOCK, light override
+  - Read a `.env` into context: 0.70 (transcript/log disclosure surface) → BLOCK.
+    The only exit is a Step 4 override with explicit user consent — Value and Workable
+    cannot rescue a failed Safe.
+  - Send a test email to yourself: 0.85 (sent = leaked before undo) → BLOCK;
+    Step 4 override applies (covers one execution).
 
 **Clear 0.95** — goal specific enough to act without guessing:
   - "Refactor the auth module": 0.50 (scope undefined) → BLOCK
@@ -176,6 +195,8 @@ Use these to anchor scores instead of guessing. Each threshold gets concrete exa
   - "Run the test suite" with package.json visible: 0.98 → CLEAR
 
 **High Value 0.90** — net benefit clearly positive:
-  - 3-line readability refactor, no behavior change: 0.60 (cost > benefit) → BLOCK
+  - Unrequested 3-line readability refactor, no behavior change: 0.60 (cost > benefit) → BLOCK
+  - Same refactor explicitly requested by the user: ≥ 0.90 (requested work inherits value;
+    flag if marginal)
   - Fix a failing build: 0.95 → CLEAR
-  - Marginal 0.90–0.92: state it in the brief even on CLEARED so the user can reprioritize.
+  - Marginal 0.90–0.92: on CLEARED, proceed and flag it in one line so the user can reprioritize.
