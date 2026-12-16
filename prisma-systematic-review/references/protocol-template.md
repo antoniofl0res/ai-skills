@@ -26,6 +26,21 @@ Complete this template **before** running formal database searches in full syste
 | **D** — Diagnosis / Target condition | Target disease/condition + primary metrics (sensitivity, specificity, 2x2 TP/FP/FN/TN) | Outcomes |
 | **S** — Study design | Single-gate cross-sectional/cohort/diagnostic RCTs (exclude two-gate case-control unless sensitivity-only) | Types of study to be included |
 
+### Option C — PCC (Scoping Reviews / PRISMA-ScR)
+
+| Element | Definition | OSF / Protocol Mapping |
+|---|---|---|
+| **P** — Population | Target group, age, geography, or system actors | Participants / target units |
+| **C** — Concept | Core intervention, policy, exposure, or phenomenon mapped | Intervention / concept of interest |
+| **C** — Context | Setting (urban/rural, LMIC/HIC, primary care, climate/policy environment) | Setting / scope (no comparator required) |
+
+### Option D — SPIDER / PICo (Qualitative Evidence Synthesis)
+
+| Framework | Elements | PROSPERO Mapping |
+|---|---|---|
+| **PICo** | **P**opulation · **P**henomenon of **I**nterest · **Co**ntext | Map Comparator (Field 18) to `"None (qualitative evidence synthesis)"` |
+| **SPIDER** | **S**ample · **P**henomenon of **I**nterest · **D**esign · **E**valuation (views/experiences/themes) · **R**esearch type (qualitative/mixed) | Map Outcomes (Field 21) to qualitative themes/barriers/facilitators |
+
 ---
 
 ## 2. Eligibility Criteria & Pre-Coded Exclusion Reasons
@@ -34,10 +49,10 @@ Present inclusion/exclusion rules as a two-column table (**Include if** / **Excl
 
 - **Code A** — Wrong population or setting
 - **Code B** — Wrong intervention / exposure / index test or specimen
-- **Code C** — Wrong or absent comparator / reference standard
-- **Code D** — Insufficient outcome or 2x2 data (no extractable endpoint)
-- **Code E** — Wrong study design (e.g., review, modelling, case report, two-gate case-control)
-- **Code F** — Follow-up or sampling timing below minimum threshold
+- **Code C** — Wrong or absent comparator / reference standard *(skip for single-arm, PCC scoping, or comparator-free QES)*
+- **Code D** — Insufficient outcome, qualitative construct, or 2x2 data (no extractable endpoint/themes)
+- **Code E** — Wrong study design (e.g., secondary review, case report, two-gate case-control; exclude pure simulation models unless coupled health-impact/counterfactual models are eligible primary evidence, and in QES exclude quantitative-only surveys lacking qualitative data)
+- **Code F** — Follow-up or sampling timing below minimum threshold *(not applicable to cross-sectional QES/scoping)*
 - **Code G** — Full text not available after library/author outreach
 - **Code H** — Duplicate or overlapping cohort subsumed by another included report
 - **Code I** — Abstract-only / conference proceedings without sufficient methodological detail

@@ -29,11 +29,12 @@ PRISMA 2020 separates **databases and registers** (left track) from **other meth
 
 ---
 
-## 2. Adapting for Rapid & Narrative Reviews
+## 2. Adapting for Rapid, Scoping, Narrative, and Mid-Pipeline Tasks
 
 - **Honest full-text vs abstract accounting:** Do not label abstract-only assessments as "full-text retrieved." Either record paywalled items under `reports_not_retrieved_db` (if full text was required and unavailable) or note explicitly in the Eligibility box how many had full text retrieved vs structured abstract/metadata assessed.
-- **Screening cap:** If a rapid review caps screening (e.g., top 25 deduplicated records), record the deferred count under `removed_before_screening.deferred_by_cap` so the identification-to-screening arithmetic remains exact.
+- **Screening cap:** If a rapid review or capped scoping evidence map limits screening (e.g., top 20–25 deduplicated records), record the deferred count under `removed_before_screening.deferred_by_cap` so the identification-to-screening arithmetic remains exact.
 - **No other methods:** Set `other_methods.enabled = false` to render a clean single-track diagram.
+- **Mid-pipeline / partial tasks:** If only downstream extracted data or Stage 2 summaries are supplied without search/screening counts, do not fabricate counts; defer `scripts/prisma_flow.py` until screening counts exist.
 
 ---
 

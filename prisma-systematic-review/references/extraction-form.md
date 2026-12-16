@@ -13,10 +13,10 @@ Pilot the extraction form on **3 to 5 diverse included studies** before full ext
 | `first_author_year` | `Surname Year` | |
 | `citation_ids` | PMID, DOI, PMCID, or Preprint ID | Flag `[PREPRINT]` if unpublished |
 | `country_setting` | Country, care level, endemicity/income setting | |
-| `study_design` | RCT, cluster RCT, cohort, TND, cross-sectional, AEFI surveillance | |
-| `population_eligibility` | Age range, sex %, clinical inclusion criteria | |
-| `sample_size_total` | Enrolled / randomised / analysed N (and per arm) | Distinguish safety vs PP sets |
-| `follow_up_duration` | Follow-up window or observation period | |
+| `study_design` | RCT, cluster RCT, quasi-experimental, cohort, TND, cross-sectional, qualitative (IDI/FGD/ethnography), coupled HIA model | Adapt to review type |
+| `population_eligibility` | Age range, sex %, inclusion criteria, or participant/stakeholder role | |
+| `sample_size_total` | Enrolled / randomised / analysed N (and per arm, or participants/FGDs/clusters) | Distinguish safety vs PP sets in trials |
+| `follow_up_duration` | Follow-up window, observation period, or data-collection dates | Use `NA` for cross-sectional/QES |
 | `funding_coi` | Sponsor, funder type (public/industry), author COI | |
 | `quality_flag` | `High` / `Medium` / `Low` confidence (rapid/narrative) | Or formal RoB summary (systematic) |
 | `quality_rationale` | One-line rationale for quality flag or key limitations | |
@@ -30,7 +30,8 @@ Pilot the extraction form on **3 to 5 diverse included studies** before full ext
 | `intervention_details` | Regimen, dose, schedule, route, delivery model | Adapt to policy/behavioural/surgical as needed |
 | `comparator_details` | Placebo, active control, standard of care, or background rate | |
 | `primary_outcome_def` | Exact endpoint definition and ascertainment window | |
-| `primary_effect_measure` | RR, OR, HR, VE %, MD, or SMD + 95% CI + p-value | Record events/N per arm where reported |
+| `primary_effect_measure` | RR, OR, HR, VE %, MD, or SMD + 95% CI + p-value | Record events/N per arm (binary) or arm Mean/SD/N, estimator (`Hedges' g` vs `Cohen's d`), and scale direction (continuous) |
+| `continuous_arm_stats` | Intervention & control Mean, SD, N (post, change, or ANCOVA-adjusted) | Leave blank for binary/time-to-event outcomes |
 | `secondary_outcomes` | Secondary clinical, safety, SAE, or adherence outcomes | |
 | `cluster_adjusted` | `Yes` / `No` / `NA` (for cluster RCTs) | Record ICC / design effect if unadjusted |
 | `subgroup_findings` | Pre-specified modifiers (age, baseline status, setting) | |
@@ -53,9 +54,24 @@ Pilot the extraction form on **3 to 5 diverse included studies** before full ext
 
 ---
 
+## Module 2C — Qualitative Evidence Synthesis (QES) & Scoping Charting
+
+Use for qualitative reviews (paired with CASP/CERQual) or adapt for PRISMA-ScR scoping evidence maps:
+
+| Field Name | Description | Notes |
+|---|---|---|
+| `phenomenon_or_concept` | Core phenomenon of interest (QES) or mapped concept/intervention (scoping) | e.g., CHW delivery model, urban cooling spec |
+| `context_setting` | Care level, health system, urban morphology, or policy/equity context | |
+| `data_collection_analysis` | IDI, FGD, observation, or charting method; analytic tradition (thematic, framework, grounded theory, HIA model) | |
+| `reflexivity_rigour_notes` | Researcher positionality, saturation, triangulation, audit trail | Feeds CASP & CERQual |
+| `themes_or_charted_outcomes` | First-/second-order barrier & facilitator constructs, or charted exposure/health deltas | |
+
+---
+
 ## Module 3 — Optional Domain-Specific Extensions (Examples Only)
 
-Add domain-specific columns only when required by the review's PICOS/PIRD:
+Add domain-specific columns only when required by the review's PICOS/PIRD/PCC/SPIDER:
 - **Infectious disease / HIV / TB:** Baseline CD4 count, viral load threshold, prior treatment duration, drug-resistance mutations, baseline serostatus, infecting serotype.
 - **Vaccines:** Doses received (1 vs 2+), serotype/strain distribution, Brighton Collaboration AEFI level, observed-to-expected (O/E) ratio.
-- **Health systems / Qualitative:** Implementation fidelity, acceptability, cost/feasibility, CASP themes.
+- **Environmental / Planetary Health:** Local Climate Zone (LCZ), exposure/cooling delta (°C), coupled meteorological/HIA model architecture, spatial equity modifiers.
+- **Health systems / Qualitative:** Implementation fidelity, acceptability, feasibility, workforce/supervision barriers.

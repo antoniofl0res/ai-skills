@@ -1,12 +1,12 @@
 ---
 name: prisma-systematic-review
 description: >
-  Execute a full PRISMA 2020-aligned systematic, diagnostic accuracy (DTA), scoping, rapid, or narrative review workflow. ALWAYS use this skill when the user asks to "do a systematic review", "conduct a literature review", "run a scoping review", "map the evidence on X", "synthesise the literature", "screen papers for inclusion", "assess risk of bias", "produce a PRISMA flow diagram", "rapid review", "narrative review", "quick evidence digest", or "background literature search". Phase 0 routes by review type: systematic/DTA/scoping follow the full pipeline; rapid/narrative skip protocol registration (Phase I.4), use a single screener, use a quality flag column instead of formal RoB, and use narrative synthesis only (Phase V.4). ALL review types produce a PRISMA 2020 flow diagram via scripts/prisma_flow.py (Phase VI). Integrates with Zotero and the scientific-databases MCP server; formats document outputs per my-professional-style.
+  Execute a PRISMA 2020-aligned systematic, diagnostic accuracy (DTA), qualitative (QES), scoping (PRISMA-ScR), rapid, or narrative review workflow. ALWAYS use this skill when the user asks to "do a systematic review", "conduct a literature review", "run a scoping review", "qualitative evidence synthesis", "thematic synthesis", "map the evidence", "synthesise the literature", "screen papers", "assess risk of bias", "QUADAS-2", "ROBINS-I", "CASP", "produce a PRISMA flow diagram", "rapid review", "narrative review", "quick evidence digest", or "background literature search". Phase 0 routes by review type: systematic/DTA/QES/scoping follow the full pipeline; rapid/narrative skip registration (Phase I.3), use single screener, quality flags instead of formal RoB, and narrative synthesis (Phase V.4). Produces validated PRISMA 2020 SVGs via scripts/prisma_flow.py (Phase VI). Integrates with Zotero, scientific-databases MCP, and my-professional-style.
 ---
 
 # PRISMA 2020 Systematic Review Skill
 
-A structured, reproducible pipeline for interventional, observational, diagnostic test accuracy (DTA), scoping, rapid, and narrative evidence synthesis.
+A structured, reproducible pipeline for interventional, observational, diagnostic test accuracy (DTA), qualitative (QES), scoping, rapid, and narrative evidence synthesis.
 
 **Reference:** Page MJ et al. (2021). PRISMA 2020 statement. *BMJ*, 372, n71. DOI: 10.1136/bmj.n71
 
@@ -17,7 +17,7 @@ A structured, reproducible pipeline for interventional, observational, diagnosti
 | What you need | Section / Resource |
 |---|---|
 | **Identify review type & lock pipeline** | **Phase 0: Routing (START HERE)** |
-| Formulate question (PICOS or PIRD) & protocol | Phase I + `references/protocol-template.md` |
+| Formulate question (PICOS/PIRD/PCC/SPIDER) & protocol | Phase I + `references/protocol-template.md` |
 | Build search & query databases | Phase II + `scientific-literature` + `zotero-search` |
 | Deduplicate & screen records | Phase III |
 | Extract data & assess Risk of Bias | Phase IV + `references/extraction-form.md` + `references/rob-tools.md` |
@@ -37,41 +37,44 @@ Identify the review mode before running any downstream phase. Ask the user if un
 |---|---|---|
 | **Systematic review (Interventional / Observational)** | "systematic review", "exhaustive search", "PROSPERO", "dual screening" | Full pipeline (Phases I to VII); PICOS + RoB 2 / ROBINS-I / NOS |
 | **Systematic review (Diagnostic Accuracy / DTA)** | "diagnostic accuracy", "sensitivity and specificity", "QUADAS-2" | Full pipeline (Phases I to VII); PIRD + QUADAS-2 / QUADAS-C + bivariate/HSROC synthesis |
-| **Scoping review** | "scoping review", "map the evidence", "extent of literature" | Full pipeline (Phases I to VII); OSF protocol; skip formal RoB (IV.2) and meta-analysis (V.2); PRISMA-ScR |
+| **Qualitative Evidence Synthesis (QES)** | "qualitative synthesis", "thematic synthesis", "CASP", "barriers and facilitators" | Full pipeline (Phases I to VII); SPIDER/PICo + 10-item CASP + thematic synthesis (V.5) + GRADE-CERQual + ENTREQ |
+| **Scoping review** | "scoping review", "map the evidence", "extent of literature" | Full pipeline (Phases I to VII); PCC + OSF protocol; skip formal RoB (IV.2) and meta-analysis (V.2); PRISMA-ScR |
 | **Rapid review** | "rapid review", "quick synthesis", "evidence digest", "for policy", "field ops" | **Streamlined pipeline** (see 0.2) |
 | **Narrative review** | "narrative review", "background search", "overview of evidence" | **Streamlined pipeline** (see 0.2) |
 
 ### 0.2 Streamlined Pipeline (Rapid and Narrative Reviews)
 
 Apply these deviations explicitly and document them in the Methods section:
-- **Skip Phase I.4** (PROSPERO/OSF registration); note this as a transparency limitation.
-- **Single screener** throughout Phase III (10% second-reviewer spot-check optional); if a rapid-review screening cap is applied, log deferred records explicitly.
-- **Skip Phase IV.2** (formal RoB 2 / ROBINS-I / NOS / QUADAS-2); use a `quality_flag` (`High` / `Medium` / `Low` confidence) plus `quality_rationale` column in the extraction table.
+- **Skip Phase I.3** (PROSPERO/OSF registration); note this as a transparency limitation.
+- **Single screener** throughout Phase III (10% second-reviewer spot-check optional); if a rapid-review or scoping screening cap is applied, log `deferred_by_cap` explicitly.
+- **Skip Phase IV.2** (formal RoB 2 / ROBINS-I / NOS / QUADAS-2 / CASP); use a `quality_flag` (`High` / `Medium` / `Low` confidence) plus `quality_rationale` column in the extraction table.
 - **Skip Phase V.2** (meta-analysis); use structured narrative synthesis (Phase V.4) only.
 - **Skip Phase VII item-by-item PRISMA checklist**; report search strings, dates, screening counts, and limitations transparently.
 
 ### 0.3 Mandatory PRISMA 2020 Flow Diagram
 
-Every review (systematic, DTA, scoping, rapid, or narrative) **must** produce a mathematically verified PRISMA 2020 flow diagram (`prisma_flow.svg`) via `scripts/prisma_flow.py` (see Phase VI). Adapt the counts honestly to match what was done (for example, recording `deferred_by_cap` or distinguishing full-text retrieval from abstract-only assessment). Embed as Figure 1 with caption: *"Figure 1. PRISMA 2020 flow diagram of study selection."*
+Every end-to-end review (systematic, DTA, QES, scoping, rapid, or narrative) **must** produce a mathematically verified PRISMA 2020 flow diagram (`prisma_flow.svg`) via `scripts/prisma_flow.py` (see Phase VI). Adapt the counts honestly to match what was done (for example, recording `deferred_by_cap` or distinguishing full-text retrieval from abstract-only assessment). For mid-pipeline tasks where only Stage 2 summaries or extracted effect estimates are supplied without upstream search/screening counts, defer `prisma_flow.py` and insert explicit `[PLACEHOLDER]` counts rather than fabricating numbers. Embed as Figure 1 with caption: *"Figure 1. PRISMA 2020 flow diagram of study selection."*
 
 ---
 
-## Phase I: Planning, PICOS/PIRD, and Protocol
+## Phase I: Planning, Frameworks, and Protocol
 
 ### 1.1 Formulate the Question
-- **Interventional / Observational:** Use **PICOS** (Population, Intervention/Exposure, Comparator, Outcomes, Study design).
-- **Diagnostic Test Accuracy (DTA):** Use **PIRD** (Population, Index test, Reference standard, Diagnosis/Target condition + 2x2 TP/FP/FN/TN) mapped to PROSPERO PICOS fields.
+- **Interventional / Observational:** **PICOS** (Population, Intervention/Exposure, Comparator, Outcomes, Study design).
+- **Diagnostic Test Accuracy (DTA):** **PIRD** (Population, Index test, Reference standard, Diagnosis/Target condition + 2x2 TP/FP/FN/TN).
+- **Scoping Reviews:** **PCC** (Population, Concept, Context).
+- **Qualitative Evidence Synthesis (QES):** **SPIDER** (Sample, Phenomenon of Interest, Design, Evaluation, Research type) or **PICo** (Population, Phenomenon of Interest, Context).
 
 Clarify undefined elements with the user before searching. For full PROSPERO/OSF registration fields (34-item template), read `references/protocol-template.md`.
 
 ### 1.2 Eligibility Criteria & Pre-Coded Exclusion Reasons
-Define inclusion/exclusion criteria as a two-column table (**Include if** / **Exclude if**) and lock Stage 2 exclusion codes before screening:
+Define inclusion/exclusion criteria as a two-column table (**Include if** / **Exclude if**) and lock Stage 2 exclusion codes before screening (adapt comparator/design codes for PCC scoping or comparator-free QES per `references/protocol-template.md`):
 - `A`: Wrong population or setting
-- `B`: Wrong intervention, exposure, index test, or specimen
-- `C`: Wrong or absent comparator / reference standard
-- `D`: Insufficient outcome or 2x2 data
-- `E`: Wrong study design (e.g., review, modelling, case report, two-gate case-control)
-- `F`: Follow-up or sampling timing below minimum threshold
+- `B`: Wrong intervention, exposure, phenomenon, index test, or specimen
+- `C`: Wrong or absent comparator / reference standard *(omit for single-arm, PCC, or QES)*
+- `D`: Insufficient outcome, qualitative construct, or 2x2 data
+- `E`: Wrong study design *(retain coupled HIA/counterfactual models when primary evidence in climate/policy scoping; in QES exclude quantitative-only surveys)*
+- `F`: Follow-up or sampling timing below minimum threshold *(omit for cross-sectional QES/scoping)*
 - `G`: Full text not available
 - `H`: Duplicate or overlapping cohort subsumed by another included report
 - `I`: Abstract-only / conference proceedings without sufficient methodological detail
@@ -121,12 +124,12 @@ Deduplicate in order: (1) exact **DOI**, (2) **PMID**, (3) normalised **Title + 
 ## Phase IV: Data Extraction & Risk of Bias
 
 ### 4.1 Data Extraction
-Read `references/extraction-form.md` for modular schemas covering Core metadata, Module 2A (Interventional/Cluster-RCTs), and Module 2B (DTA 2x2 tables). Pilot on 3–5 studies. Always separate trial arms, denominator types (safety vs per-protocol), cluster-adjustment status (for cluster RCTs), and `study_cohort_id`.
+Read `references/extraction-form.md` for modular schemas covering Core metadata, Module 2A (Interventional/Continuous SMD/Cluster-RCTs), Module 2B (DTA 2x2 tables), and Module 2C (QES & Scoping Charting). Pilot on 3–5 studies. Always separate trial arms, denominator types (safety vs per-protocol), cluster-adjustment status (for cluster RCTs), and `study_cohort_id`.
 
-### 4.2 Risk of Bias & GRADE Certainty
-Read `references/rob-tools.md` for domain definitions and judgement rules:
-- **Systematic/DTA:** Use **RoB 2** (plus **RoB 2 for cluster-RCTs** when applicable), **ROBINS-I**, **NOS**, **QUADAS-2** (+ **QUADAS-C** for comparative accuracy), or **CASP**. Never exclude studies based on RoB alone; integrate into sensitivity analyses and **GRADE** (rate sensitivity and specificity separately in DTA reviews).
-- **Rapid/Narrative:** Assign `quality_flag` (`High`, `Medium`, `Low` confidence) + `quality_rationale` instead of formal RoB scoring.
+### 4.2 Risk of Bias & GRADE / GRADE-CERQual Certainty
+Read `references/rob-tools.md` for domain definitions, judgement scales, and certainty rules:
+- **Systematic/DTA/QES:** Use **RoB 2** (+ cluster-RCT extension), **ROBINS-I** (5-level scale; GRADE starts High), **NOS**, **QUADAS-2** (+ **QUADAS-C**), or full **10-item CASP Qualitative** (with **GRADE-CERQual** for qualitative findings). Never exclude studies based on RoB/CASP alone; integrate into sensitivity analyses and certainty ratings.
+- **Scoping/Rapid/Narrative:** Scoping skips formal RoB; rapid/narrative assign `quality_flag` (`High`, `Medium`, `Low`) + `quality_rationale`.
 
 ---
 
@@ -137,16 +140,19 @@ State the justification in Methods. Proceed to meta-analysis only in full system
 
 ### 5.2 Quantitative Synthesis (Interventional / Observational)
 - **Effect scale:** Pool on log scale for binary (`RR`, `OR`, prefer `RR` for common outcomes) and time-to-event (`HR`) ratios; use `MD` or `SMD` for continuous outcomes.
-- **Model:** Prefer **inverse-variance random-effects** (REML or DerSimonian-Laird) whenever clinical or setting heterogeneity exists; apply **Hartung-Knapp-Sidik-Jonkman (HKSJ)** CIs when `k < 10`. Verify cluster RCTs account for clustering (design effect / ICC) before pooling.
-- **Heterogeneity:** Report Cochran's `Q` (flag `p < 0.10`), `I²` (<25% low, 25–50% moderate, >50% high, >75% very high), `τ²`, and a 95% prediction interval. Explore `I² > 50%` via pre-specified subgroup or sensitivity analyses.
+- **Model:** Prefer **inverse-variance random-effects** (REML or DerSimonian-Laird) whenever clinical or setting heterogeneity exists; apply **Hartung-Knapp-Sidik-Jonkman (HKSJ)** CIs when `k < 10` (and optionally as sensitivity at `k = 10`). Verify cluster RCTs account for clustering (design effect / ICC) before pooling.
+- **Heterogeneity:** Report Cochran's `Q` (flag `p < 0.10`), `I²` (state whether REML $\tau^2$-based or Cochran $(Q-df)/Q$; <25% low, 25–50% moderate, >50% high, >75% very high), `τ²`, and a 95% prediction interval. Explore `I² > 50%` via pre-specified subgroup or sensitivity analyses.
 - **Publication bias:** Funnel-plot asymmetry tests (**Egger's**, **Peters'**, **Harbord's**) require **`k >= 10` studies**; do **not** run formal Egger's regression when `k < 10` (note small-study power limits instead).
 - **Tooling:** Use R (`meta`, `metafor`) when `Rscript` is available, or Python (`numpy`, `scipy`) for log-scale inverse-variance DL/REML/HKSJ pooling when R is unavailable.
 
 ### 5.3 Quantitative Synthesis (Diagnostic Test Accuracy)
 Do **not** pool sensitivity and specificity separately with univariate `I²` or run Egger's test. Use **bivariate random-effects** or **HSROC** models (`mada`/`lme4` in R), coupled forest plots, SROC curves, and **Deeks' funnel asymmetry test** (`k >= 10`).
 
-### 5.4 Narrative Synthesis
-Required for rapid/narrative reviews and heterogeneous systematic reviews: structure systematically by (1) direction of effect across independent cohorts, (2) vote-counting without double-counting linked reports, (3) effect magnitude ranges, and (4) pre-specified subgroup/modifier patterns.
+### 5.4 Narrative Synthesis (Quantitative Rapid / Heterogeneous Reviews)
+Required for rapid/narrative reviews and heterogeneous quantitative systematic reviews: structure systematically by (1) direction of effect across independent cohorts, (2) vote-counting without double-counting linked reports, (3) effect magnitude ranges, and (4) pre-specified subgroup/modifier patterns.
+
+### 5.5 Qualitative Synthesis (QES)
+Use **Thomas & Harden thematic synthesis** (line-by-line coding, descriptive themes, analytical themes), **meta-ethnography**, or **best-fit framework synthesis**; do not substitute simple frequency vote-counting for thematic depth.
 
 ---
 
@@ -167,7 +173,7 @@ python scripts/prisma_flow.py --counts counts.json --out prisma_flow.svg
 
 ## Phase VII: Manuscript Reporting & Style
 
-- **PRISMA Checklists:** Verify PRISMA 2020 Items 1–27 (plus **PRISMA-DTA**, **PRISMA-P**, and **PRISMA-S** where applicable). Always flag missing exact search strings, exact search dates, individual full-text exclusion logs (Item 16b), RoB judgements, PROSPERO/OSF ID, protocol deviations, and COI/funding.
+- **Reporting Checklists:** Verify **PRISMA 2020** (Items 1–27), **PRISMA-ScR** (22 items for scoping), **PRISMA-DTA**, **PRISMA-P**, **PRISMA-S**, or **ENTREQ / eMERGe** (for QES) as applicable. Always flag missing exact search strings, exact search dates, individual full-text exclusion logs (Item 16b), RoB/CASP judgements *(exempt for scoping/rapid reviews)*, PROSPERO/OSF ID, protocol deviations, and COI/funding.
 - **Formatting:** Load `my-professional-style` (`SKILL.md`). Use the **Publication variant** (sentence-case headings, standard academic typography/italics/bullets) for peer-reviewed manuscripts and preprints; use the **Full** or **Minimal** register (no em-dashes, UPPERCASE section headings, en-dash bullets) for internal/MSF briefs and rapid evidence syntheses.
 - **File naming:** `[Org]_[Topic]_[ReviewType]_[Version].[ext]` (e.g., `MSF_DengueTAK003_RapidReview_v1.docx`).
 
@@ -176,7 +182,7 @@ python scripts/prisma_flow.py --counts counts.json --out prisma_flow.svg
 ## Reference & Script Inventory
 
 - `scripts/prisma_flow.py` — PRISMA 2020 two-column arithmetic validator and deterministic SVG generator (`#C8102E`, `#2B2B2B`, `#F2F2F2`)
-- `references/protocol-template.md` — PICOS/PIRD mapping, Stage 2 codes, and 34-field PROSPERO template
-- `references/extraction-form.md` — Modular Core + Interventional/Cluster-RCT + DTA 2x2 extraction schemas
-- `references/rob-tools.md` — RoB 2 (+ cluster-RCT), ROBINS-I, NOS, QUADAS-2, QUADAS-C, CASP, and GRADE (including DTA)
+- `references/protocol-template.md` — PICOS/PIRD/PCC/SPIDER mapping, Stage 2 codes, and 34-field PROSPERO template
+- `references/extraction-form.md` — Modular Core + Interventional/Continuous/Cluster-RCT + DTA 2x2 + QES/Scoping schemas
+- `references/rob-tools.md` — RoB 2 (+ cluster-RCT), ROBINS-I (5-level scale), NOS, QUADAS-2/C, 10-item CASP, GRADE, and GRADE-CERQual
 - `references/prisma-flow-template.md` — Two-column conservation equations, rapid-review adaptations, and CLI guide
