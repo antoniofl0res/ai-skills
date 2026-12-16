@@ -27,7 +27,7 @@ ai-skills/
 
 | Skill | Description | Bundled Assets |
 | :--- | :--- | :--- |
-| [`prisma-systematic-review`](prisma-systematic-review/SKILL.md) | PRISMA 2020-aligned systematic, scoping, rapid, and narrative review pipeline with mandatory flow diagrams. | — |
+| [`prisma-systematic-review`](prisma-systematic-review/SKILL.md) | PRISMA 2020-aligned systematic, DTA, scoping, rapid, and narrative review pipeline with deterministic SVG flow diagrams. | `scripts/prisma_flow.py`, `references/protocol-template.md`, `references/extraction-form.md`, `references/rob-tools.md`, `references/prisma-flow-template.md` |
 | [`scientific-literature`](scientific-literature/SKILL.md) | Multi-database literature search orchestration via the `scientific-databases` MCP server (PubMed, Crossref, Europe PMC, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, SciELO Preprints). | — |
 | [`pubmed-websearch-retrieval`](pubmed-websearch-retrieval/SKILL.md) | Date-verified biomedical and clinical literature retrieval combining PubMed MCP, Zotero, and WebSearch. | — |
 | [`zotero-search`](zotero-search/SKILL.md) | Search a personal Zotero library via Zotero MCP with Vancouver-style citation formatting and PubMed fallback. | — |
