@@ -8,7 +8,8 @@ Pilot the extraction form on **3 to 5 diverse included studies** before full ext
 
 | Field Name | Description / Allowed Values | Notes |
 |---|---|---|
-| `report_id` | Unique report identifier (`E01`, `E02`, ...) | One row per extracted report/arm |
+| `record_id` | Persistent deduplicated record ID (`REC_0001`, ...) | Retained across Pass 1 -> Pass 2 merges |
+| `report_id` | Unique extracted report/arm ID (`E01`, `E02`, ...) | One row per extracted report/arm |
 | `study_cohort_id` | Shared cohort key (`COHORT-1`, `NCT...`) | Prevents double-counting linked papers |
 | `first_author_year` | `Surname Year` | |
 | `citation_ids` | PMID, DOI, PMCID, or Preprint ID | Flag `[PREPRINT]` if unpublished |

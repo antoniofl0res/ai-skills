@@ -1,6 +1,8 @@
 # Protocol Registration Template (PROSPERO & OSF)
 
-Complete this template **before** running formal database searches in full systematic or diagnostic test accuracy (DTA) reviews (and upload to OSF for scoping reviews). Rapid and narrative reviews skip formal registration and document this omission in Methods.
+Complete this template **before** running formal database searches in full systematic, diagnostic test accuracy (DTA), or qualitative (QES) reviews (and upload to OSF for scoping reviews). Rapid and narrative reviews skip formal registration and document this omission in Methods.
+
+> **Protocol Purity Rule:** Keep protocol text strictly conventional PRISMA-P / PROSPERO / OSF. List all scientifically indicated databases (e.g., PubMed/MEDLINE, Embase, Scopus, Web of Science, WHO Global Index Medicus / LILACS, SSRN, trial registries) **without** mentioning API constraints, subscription boundaries, or script parsers. Operational execution gaps belong exclusively in the Companion Search Audit.
 
 ---
 
@@ -43,9 +45,9 @@ Complete this template **before** running formal database searches in full syste
 
 ---
 
-## 2. Eligibility Criteria & Pre-Coded Exclusion Reasons
+## 2. Eligibility Criteria & Exclusion Reasons
 
-Present inclusion/exclusion rules as a two-column table (**Include if** / **Exclude if**) and lock hierarchical Stage 2 exclusion codes before screening:
+Present inclusion/exclusion rules as a two-column table (**Include if** / **Exclude if**) and lock hierarchical Stage 2 exclusion reasons before screening. Use **concise plain-English labels** in PRISMA flow diagrams, manuscript tables, and prose—do **not** prepend `Code A:`–`Code I:` prefixes in outputs (keep letter codes strictly for optional internal coding columns in screening spreadsheets):
 
 - **Code A** — Wrong population or setting
 - **Code B** — Wrong intervention / exposure / index test or specimen
