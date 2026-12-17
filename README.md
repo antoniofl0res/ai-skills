@@ -1,6 +1,6 @@
 # AI Skills
 
-A personal library of **26 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
+A personal library of **28 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
 
 Each skill lives in its own directory with a `SKILL.md` specification (YAML frontmatter + instructions) and, where applicable, bundled `scripts/` and `references/`.
 
@@ -33,6 +33,7 @@ ai-skills/
 | [`zotero-search`](zotero-search/SKILL.md) | Search a personal Zotero library via Zotero MCP with Vancouver-style citation formatting and PubMed fallback. | — |
 | [`who-data-query`](who-data-query/SKILL.md) | Query public WHO APIs (GHO OData v4, xMart4, Global TB Extranet CSVs, WHDH feeds) for epidemiological and health-system data. | `scripts/who_query.py`, `references/who_apis_catalog.md` |
 | [`deep-websearch`](deep-websearch/SKILL.md) | Multi-pass, verify-before-cite web research protocol with query decomposition, triangulation, and source routing. | — |
+| [`evidence-distiller`](evidence-distiller/SKILL.md) | Distill pre-selected papers, guidelines, or technical PDFs (1–10 sources) into a citation-anchored Canonical Evidence Brief and fan out into downstream deliverables. | — |
 
 ### Documents, Presentations & Media
 
@@ -51,6 +52,7 @@ ai-skills/
 | :--- | :--- | :--- |
 | [`engine`](engine/SKILL.md) | Route work across execution engines — Claude, Antigravity (Gemini), GLM-5.2 (Z.ai), DeepSeek, and Hermes Agent. | — |
 | [`preflight`](preflight/SKILL.md) | Four-gate pre-execution check (**Safe / Clear / Workable / High Value**) for high-stakes or hard-to-reverse actions. | — |
+| [`stress-test`](stress-test/SKILL.md) | Adversarial post-execution quality verification for completed drafts, analyses, code, or agent outputs across six targeted attack profiles. | — |
 | [`loop-engineering`](loop-engineering/SKILL.md) | Self-applied heuristics for long agent runs (10+ tool calls): exit contracts, stall detection, and structured failure recovery. | — |
 | [`skill-creator`](skill-creator/SKILL.md) | Author, evaluate, benchmark, and optimize skills and their triggering descriptions. | — |
 | [`consolidate-memory`](consolidate-memory/SKILL.md) | Reflective pass over agent memory files to merge duplicates, fix stale facts, and prune the index. | — |
