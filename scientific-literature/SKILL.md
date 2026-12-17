@@ -1,144 +1,153 @@
 ---
 name: scientific-literature
 description: >
-  Orchestrates multi-database scientific literature search via a single self-contained MCP server:
-  scientific-databases (PubMed, Crossref, Europe PMC, OpenAlex, Semantic Scholar, bioRxiv/medRxiv,
-  and SciELO Preprints for Latin American / Ibero-American and Spanish/Portuguese-language work).
-  Use this skill whenever the user wants to find papers, search for research, look up a DOI or PMID,
-  check citations, map a research topic, get an author's publication profile, do a systematic or
-  scoping review, retrieve full text of an open-access article, or surface recent preprints. Trigger
-  even when the request is casual ("find me some papers on X", "who cites this paper?", "is there
-  evidence for Y?", "any preprints on Z?") — don't wait for the user to say "systematic review" or
-  name a specific database. Also trigger when the user pastes a DOI or PMID and wants metadata, or
-  asks which databases have coverage on a topic.
+  Orchestrates multi-database scientific literature, grey-literature, and clinical trial search
+  across 14 public APIs via the bundled zero-dependency Python CLI (scripts/lit_search.py) and
+  the local scientific-databases MCP server: PubMed/PMC, Europe PMC, Crossref, OpenAlex, Semantic
+  Scholar, bioRxiv/medRxiv, SciELO Preprints, WHO IRIS, arXiv, DOAJ, HAL Open Archive, Zenodo,
+  ClinicalTrials.gov v2, and ISRCTN. Use this skill whenever the user wants to find papers, search
+  for research, look up a DOI, PMID, or NCT trial ID, check citations, map a research topic, get an
+  author's publication profile, find WHO guidelines or grey literature, search clinical trial
+  registries, do a systematic or scoping review, retrieve full text of an open-access article, or
+  surface recent preprints. Trigger even when the request is casual ("find me some papers on X",
+  "who cites this paper?", "any ongoing trials for Y?", "any WHO guidelines on Z?") — do not wait
+  for the user to say "systematic review" or name a specific database.
 ---
 
 # Scientific Literature Search
 
-You have access to **one MCP server** (`scientific-databases`) spanning seven sources: PubMed,
-Crossref, Europe PMC, OpenAlex, Semantic Scholar, bioRxiv/medRxiv preprints, and SciELO Preprints
-(Latin American / Ibero-American). Your job is to route queries intelligently, call the right tools
-(sometimes more than one in parallel), and return results in a clean, citation-ready format.
+Query 14 open scientific literature, grey-literature, and clinical trial registry sources via the bundled zero-dependency Python CLI (`scripts/lit_search.py`), complemented by the local `scientific-databases` MCP server:
+
+- **Biomedical & multidisciplinary literature:** PubMed / PMC, Europe PMC, Crossref, OpenAlex (with retraction flagging), Semantic Scholar, DOAJ, HAL Open Archive
+- **Preprints:** bioRxiv / medRxiv, SciELO Preprints (Latin American / Ibero-American), arXiv (biostatistics, causal ML, quantitative biology)
+- **Grey literature & repositories:** WHO IRIS (WHO guidelines, technical reports, policy briefs), Zenodo (protocols, datasets, software, reports)
+- **Clinical trial registries:** ClinicalTrials.gov (API v2), ISRCTN Registry
+
+Route queries intelligently, parallelize across databases, deduplicate literature by DOI and title+year (and trials by NCT/ISRCTN/secondary IDs), and return clean, citation-ready results.
 
 ---
 
-## Your tools
+## Execution & Hybrid Routing
 
-### scientific-databases (PubMed · Crossref · Europe PMC · OpenAlex · Semantic Scholar · bioRxiv/medRxiv · SciELO Preprints)
+- **Primary unified CLI (`scripts/lit_search.py`):** Run directly with `python scripts/lit_search.py <subcommand> ...` (zero external dependencies; outputs structured JSON to stdout and sets required `User-Agent` headers). Prefer `scripts/lit_search.py` for parallel multi-database sweeps (`multi`, `trials`), reproducible JSON exports, automatic deduplication, and the 7 sources not exposed by MCP (WHO IRIS, arXiv, DOAJ, HAL, Zenodo, ClinicalTrials.gov, ISRCTN).
+- **Local `scientific-databases` MCP server (optional for interactive lookups):** Covers the 7 core sources (PubMed, Europe PMC, Crossref, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, SciELO Preprints) plus 3 niche endpoints not in `lit_search.py`: `get_pubmed_copyright_status`, `search_preprints_by_funder` (by ROR ID), and `get_preprint_categories`.
 
-| Tool | Database | Best for |
+---
+
+## Available CLI commands (`scripts/lit_search.py`)
+
+### Literature, preprints, and grey literature
+
+| Command | Database | Best for |
 |---|---|---|
-| `search_pubmed` | PubMed (E-utilities) | Primary biomedical search with full Boolean, MeSH, date-range, sort control |
-| `get_pubmed_metadata` | PubMed | Rich metadata by PMID — abstract, MeSH terms, grant info, identifiers |
-| `get_pubmed_full_text` | PubMed Central | Full text via PMC when a PMCID is available |
-| `find_related_pubmed` | PubMed | "More like this" using word-weighted title/abstract/MeSH similarity |
-| `convert_pubmed_ids` | NCBI ID Converter | Convert between PMID ↔ PMCID ↔ DOI |
-| `get_pubmed_copyright_status` | PubMed | License/OA status for a batch of PMIDs |
-| `search_crossref` | Crossref | DOI lookup, citation counts, publisher/funder metadata, OA link discovery |
-| `fetch_doi_metadata` | Crossref | Full record for a known DOI — abstract, funders, all authors |
-| `search_europe_pmc` | Europe PMC | Broad biomedical search with structured field queries; identifies OA full text |
-| `fetch_europe_pmc_fulltext` | Europe PMC | Full-text XML for open-access articles when you have a PMCID |
-| `search_openalex` | OpenAlex | 250M+ works, concept/topic mapping, OA status, author affiliations |
-| `get_openalex_author` | OpenAlex | Author profile: affiliation history, citation count, top concepts |
-| `search_semantic_scholar` | Semantic Scholar | TL;DR summaries, influential-citation flag, open PDF links |
-| `get_paper_citations` | Semantic Scholar | "Who cited this paper?" — forward citation tracking |
-| `search_preprints` | bioRxiv / medRxiv | Browse preprints by date range or recent window; filter by category |
-| `get_preprint` | bioRxiv / medRxiv | Full metadata for a specific preprint DOI — abstract, authors, PDF URL |
-| `search_published_preprints` | bioRxiv / medRxiv | Find preprints that have subsequently been published in a peer-reviewed journal |
-| `search_preprints_by_funder` | bioRxiv / medRxiv | Track preprints from a specific funding body by ROR ID (data from 2025-04-10 onward) |
-| `get_preprint_categories` | bioRxiv / medRxiv | List all bioRxiv category names (call once if unsure of category spelling) |
-| `search_scielo_preprints` | SciELO Preprints | Latin American / Ibero-American preprints (pt/es/en) NOT in bioRxiv/medRxiv, Europe PMC, or PubMed. Keyword filter matches across all language versions |
+| `multi "<query>" --sources pubmed,europe-pmc,openalex` | Parallel multi-DB | Default topic search with automatic DOI/title+year deduplication (supports `pubmed`, `europe-pmc`, `openalex`, `crossref`, `semantic-scholar`, `medrxiv`, `biorxiv`, `scielo`, `who-iris`, `arxiv`, `doaj`, `hal`, `zenodo`) |
+| `pubmed "<query>" [--sort pub_date] [--date-from YYYY/MM/DD] [--abstracts]` | PubMed (E-utilities) | Primary biomedical search with Boolean, MeSH, date-range, and Publication Type filters |
+| `pubmed-meta <pmid...>` | PubMed | Rich XML metadata by PMID: abstract, MeSH terms, grants, PMCID, DOI |
+| `pubmed-fulltext <pmcid>` | PubMed Central | Full text from PMC XML when a PMCID is available |
+| `pubmed-related <pmid>` | PubMed | "More like this" neighbor discovery from a seed PMID |
+| `convert-ids <id...>` | NCBI ID Converter | Convert between PMID, PMCID, and DOI |
+| `europe-pmc "<query>" [--oa-only] [--sort cited\|pub_date]` | Europe PMC | Broad biomedical search with structured field queries and OA filtering |
+| `europe-pmc-fulltext <pmcid>` | Europe PMC | Full-text XML parsed to clean sections for OA articles |
+| `crossref "<query>" [--filter ...] [--sort ...]` | Crossref | DOI lookup, citation counts, publisher/funder metadata, OA links |
+| `doi <doi>` | Crossref / bioRxiv | Full record for a known DOI (auto-routes `10.1101/` to bioRxiv/medRxiv) |
+| `openalex "<query>" [--filter ...] [--sort cited\|pub_date]` | OpenAlex | 250M+ works, concept/topic mapping, language/OA filters, retraction flag (`is_retracted`), reconstructed abstracts |
+| `openalex-author "<name>"` | OpenAlex | Author profile: affiliations, works count, citations, h-index, top topics |
+| `semantic-scholar "<query>"` | Semantic Scholar | TL;DR summaries, influential-citation counts, open PDF links |
+| `citations <doi_or_s2_id>` | Semantic Scholar / OpenAlex | Forward citations ("who cited this paper?"); auto-falls back to OpenAlex if rate-limited |
+| `preprints [--server medrxiv\|biorxiv] [--recent-days 30] [--category ...] [--keywords "..."]` | bioRxiv / medRxiv | Browse preprints by date window/category with optional client-side keyword filter |
+| `preprint-doi <doi>` | bioRxiv / medRxiv | Full metadata and PDF URL for a specific preprint DOI |
+| `preprints-published [--server medrxiv\|biorxiv] [--recent-days 30]` | bioRxiv / medRxiv | Preprints subsequently published in peer-reviewed journals |
+| `scielo-preprints [--keywords "..."] [--recent-days 60]` | SciELO Preprints | Latin American / Ibero-American preprints (pt/es/en) via OAI-PMH with cross-language, accent-insensitive AND filtering |
+| `who-iris "<query>" [--language en\|fr\|es\|pt] [--sort pub_date]` | WHO IRIS | WHO clinical guidelines, technical reports, policy briefs, WHA documents |
+| `who-iris-item <uuid>` | WHO IRIS | Full item record plus direct PDF bitstream download URLs (resolves DSpace 7 `ORIGINAL` bundle) |
+| `arxiv "<query>" [--category stat.ME\|cs.LG\|q-bio] [--sort pub_date]` | arXiv | Biostatistics, causal ML, epidemiology methods, quantitative biology preprints |
+| `doaj "<query>" [--sort pub_date]` | DOAJ | Peer-reviewed open-access journals outside MEDLINE, strong LMIC / global-south coverage |
+| `hal "<query>" [--language fr\|en] [--sort pub_date]` | HAL Open Archive | Francophone and global-health institutional archive (INSERM, IRD, ANRS, Pasteur) |
+| `zenodo "<query>" [--type publication\|dataset\|software] [--sort pub_date]` | Zenodo | Study protocols, datasets, statistical code, reports, grey-literature DOIs |
+
+### Clinical trial registries
+
+| Command | Registry | Best for |
+|---|---|---|
+| `trials "<query>" [--sources clinicaltrials,isrctn] [--condition ...] [--status ...]` | Parallel trial search | Cross-registry trial search with automatic NCT/ISRCTN/secondary-ID and title deduplication |
+| `clinicaltrials ["<query>"] [--condition ...] [--intervention ...] [--status RECRUITING\|COMPLETED]` | ClinicalTrials.gov v2 | Trial status, phase, enrollment, sponsor, countries, and `has_results` flag |
+| `trial-id <nct_id>` | ClinicalTrials.gov v2 | Full protocol record including primary and secondary outcome measures |
+| `isrctn "<query>"` | ISRCTN Registry | UK, European, and LMIC/global-health clinical trials not registered on ClinicalTrials.gov |
 
 **When to prefer PubMed over Europe PMC:**
+
 - User supplies a PMID directly.
 - Query benefits from native MeSH controlled vocabulary or Publication Type filters (e.g. `Clinical Trial[pt]`, `Systematic Review[pt]`).
-- You need grant/funding data, MeSH term lists, or want to check which PMIDs have full text in PMC before fetching.
-- Date-sensitive retrieval where `date_from`/`date_to` precision matters (format: `YYYY/MM/DD`).
-- "More like this" discovery from seed PMIDs.
+- You need grant/funding data, MeSH term lists, or "More like this" discovery from seed PMIDs.
+- Date-sensitive retrieval where `YYYY/MM/DD` precision matters.
 
-**Critical limitation of `search_preprints`:** it does **not** support keyword/text search — it
-filters by date range and category only. To find preprints on a topic, identify the correct category
-first (call `get_preprint_categories`), then browse by date. For medRxiv (clinical/epidemiological
-sciences), set `server="medrxiv"`.
+**Rate-limit and API caveats:**
 
-**`search_scielo_preprints` works differently** — it harvests a date window via OAI-PMH and then
-filters by `keywords` **client-side across every language version** of the title, abstract, and
-subject terms (accent-insensitive), so an English query still matches a Portuguese or Spanish
-record. All terms must appear (AND). Because it harvests a window, keep the date range sensible
-(`recent_days` defaults to 60); widen it if a keyword search returns too few hits. Every result is a
-**preprint — not peer reviewed**; label them as such and check for a published version.
+- **Semantic Scholar:** The unauthenticated public endpoint can return HTTP 429 under load. Rely on OpenAlex, Crossref, and Europe PMC if throttled; `citations` falls back to OpenAlex automatically for DOIs.
+- **arXiv:** Terms request at most 1 call every 3 seconds; avoid rapid back-to-back calls.
+- **bioRxiv / medRxiv:** Upstream API filters by date range and category only; `--keywords` filters client-side across the fetched window (default 30 days, up to 3 pages). Use `--server medrxiv` for clinical, epidemiological, and public health topics.
+- **SciELO Preprints:** Harvests a date window via OAI-PMH (default 60 days) and filters `--keywords` client-side across all language versions (accent-insensitive AND). Widen `--recent-days` if too few hits return.
 
 ---
 
 ## Routing guide
 
 ### Keyword / topic search
-→ **Always include PubMed** (`search_pubmed`) — it is the gold standard for indexed
-  biomedical literature with MeSH precision.
-→ Run `search_europe_pmc` + `search_openalex` in parallel for breadth.
-→ Add `search_semantic_scholar` for TL;DR summaries or AI/ML-adjacent topics.
-→ Add `search_crossref` if citation counts or funder metadata are needed.
-→ Add `search_preprints` (server="medrxiv" for clinical/health topics, "biorxiv" otherwise) to
-  catch pre-publication findings, especially on fast-moving topics where peer review lags the
-  research front. Flag all preprints clearly as **[PREPRINT - not peer reviewed]**.
 
-### User supplies a PMID
-→ `get_pubmed_metadata` for the full record.
-→ Follow with `convert_pubmed_ids` to get PMCID, then `get_pubmed_full_text`
-  if full text is requested.
+- Start with `multi "<query>" --sources pubmed,europe-pmc,openalex --limit 10`.
+- Add `doaj` when LMIC / non-MEDLINE open-access journals matter.
+- Add `who-iris` for global health guidelines, technical reports, or policy context.
+- Add `arxiv` for biostatistics, causal inference, or ML methodology.
+- Add `hal` for Francophone or IRD/INSERM/ANRS/MSF-adjacent global-health literature.
+- Add `zenodo` for protocols, datasets, software, or grey literature.
+- Add `semantic-scholar` when TL;DR summaries or AI/ML-adjacent coverage help; add `crossref` for funder metadata.
+- Add `medrxiv` (or `biorxiv`) for fast-moving topics where peer review lags the research front. Flag all preprints clearly as **[PREPRINT - not peer reviewed]**.
 
-### User supplies a DOI
-→ `fetch_doi_metadata` (Crossref) for full metadata.
-→ If the DOI starts with `10.1101/`, it's a bioRxiv/medRxiv preprint — use `get_preprint`.
-→ Optionally follow with `get_paper_citations` (Semantic Scholar) for forward citation tracking.
+### Clinical trials & ongoing studies
 
-### User asks "who cites this?"
-→ `get_paper_citations` (Semantic Scholar) with `DOI:10.xxxx/xxxxx`.
+- Run `trials "<query>" --sources clinicaltrials,isrctn --limit 15` (with `--condition` or `--status` when relevant).
+- For a known NCT identifier, run `trial-id <nct_id>` to retrieve primary/secondary outcomes.
+- Keep trial registry records in a distinct section from peer-reviewed journal articles, noting status, phase, enrollment, and whether results are posted.
 
-### User wants an author's profile
-→ `get_openalex_author` for affiliations, works count, total citations, top concepts.
+### WHO guidelines & grey literature
 
-### User wants to read full text
-→ From a PMID: `convert_pubmed_ids` to get PMCID → `get_pubmed_full_text`.
-→ From a PMCID directly: `get_pubmed_full_text` or `fetch_europe_pmc_fulltext` (either works).
-→ For a preprint DOI: `get_preprint` returns the PDF URL directly.
+- Run `who-iris "<query>" --sort pub_date` (add `--language fr|es|pt` if needed).
+- When a direct PDF link is needed, follow up with `who-iris-item <uuid>`.
+- Pair with `zenodo "<query>" --type publication` for NGO/consortium technical reports and protocols.
 
-### Latin American / Ibero-American evidence (Spanish- or Portuguese-language literature)
-This is a **coverage gap you must actively work around**, not a single tool call. Most SciELO
-journal content *is* reachable — but only if you search for it correctly:
-→ **Run OpenAlex and Crossref with native-language query terms**, not just English. English-only
-  queries miss the bulk of the regional literature. Add the Spanish and Portuguese terms explicitly:
-  e.g. for dengue in pregnancy, also query `dengue AND (embarazo OR gravidez OR gestação)`.
-→ In `search_openalex`, combine a `language:es` or `language:pt` filter with the topic to surface
-  regional work directly (e.g. filter `language:pt` — Portuguese-language hits number in the tens
-  of thousands for common research topics).
-→ Add `search_scielo_preprints` for pre-publication regional findings (its keyword filter is already
-  cross-language, so English terms work).
-→ **LILACS caveat:** LILACS (BIREME/PAHO's VHL database) has **no lawful public API** — access is
-  explicitly restricted to the [bvsalud.org](https://bvsalud.org) portal interface. There is no tool
-  for it. For a Cochrane-style systematic review, where searching LILACS is formally recommended,
-  tell the user they must run that one search **manually** at bvsalud.org and export the results —
-  do not imply the automated search covered LILACS when it did not.
+### User supplies a PMID, DOI, or NCT ID
+
+- **PMID:** `pubmed-meta <pmid>`; if full text is requested and a PMCID exists (or via `convert-ids <pmid>`), run `pubmed-fulltext <pmcid>`.
+- **DOI:** `doi <doi>` (auto-routes `10.1101/` to bioRxiv/medRxiv, otherwise Crossref); optionally follow with `citations <doi>`.
+- **NCT ID:** `trial-id <nct_id>`.
+
+### User asks "who cites this?" or wants an author profile
+
+- Forward citations: `citations <doi>` (Semantic Scholar with automatic OpenAlex fallback).
+- Author profile: `openalex-author "<name>"`.
+
+### Latin American / Ibero-American & Francophone evidence
+
+- **Latin American (es/pt):** Run `openalex` (`--filter language:pt` or `--filter language:es`), `doaj`, and `crossref` with native-language terms (e.g. `dengue AND (embarazo OR gravidez OR gestacao)`), plus `scielo-preprints --keywords "<terms>"`.
+- **Francophone (fr):** Add `hal "<query>" --language fr` and `openalex --filter language:fr` (plus `who-iris --language fr` for WHO French editions).
 
 ### Systematic or scoping review
-→ Run `search_pubmed` + `search_europe_pmc` + `search_openalex` + `search_semantic_scholar` in parallel.
-→ Add `search_preprints` (server="medrxiv") + `search_scielo_preprints` to capture recent preprints.
-→ For any topic with a Latin American evidence base, apply the native-language routing above
-  (Spanish/Portuguese terms in OpenAlex/Crossref) and surface the LILACS manual-search caveat.
-→ Deduplicate by DOI before presenting results.
-→ Offer to refine by year, OA status, publication type, or study design.
 
-### User wants recent / emerging evidence on a fast-moving topic
-→ Run `search_pubmed` with `sort="pub_date"` + `search_preprints` with
-  `recent_days=60` (server="medrxiv" for clinical topics) in parallel.
-→ Surface preprints clearly labelled, noting if a published version exists via
-  `search_published_preprints`.
+- Literature pass: `multi "<query>" --sources pubmed,europe-pmc,openalex,doaj,medrxiv,scielo --limit 20` (add `arxiv`, `who-iris`, `hal`, or `zenodo` when in scope).
+- Trial registry pass: `trials "<query>" --sources clinicaltrials,isrctn --limit 20`.
+- Regional pass: run native-language `openalex` / `doaj` / `crossref` queries when relevant.
+- Always surface the **Manual-search caveats** below when reporting PRISMA 2020 search coverage.
 
-### Thoroughness on a high-stakes or comprehensive search
-→ When the user signals the search matters (a review, a decision, "be thorough", "everything on"),
-  run PubMed + Europe PMC + OpenAlex minimum, and add the relevant preprint sources.
-→ If the topic has a substantial non-English evidence base, apply the native-language routing above.
-→ Prioritise OA papers and preprints; surface PDF links where available.
+---
+
+## Manual-search caveats (non-API or restricted sources)
+
+State plainly in systematic/scoping review outputs which recommended databases could not be queried programmatically:
+
+- **LILACS / VHL (BIREME/PAHO):** No public search API; must be searched manually at [pesquisa.bvsalud.org](https://pesquisa.bvsalud.org) (export RIS/CSV).
+- **SciELO Journals (peer-reviewed):** `search.scielo.org` blocks automated search (HTTP 403); `openalex` (language-filtered) and `doaj` serve as programmatic proxies alongside `scielo-preprints`.
+- **WHO ICTRP:** Programmatic web service is restricted to institutional partners; `trials` covers ClinicalTrials.gov and ISRCTN, while full multi-registry ICTRP checks require the WHO portal.
+- **Commercial / subscription databases:** Embase, Scopus, Web of Science, Cochrane CENTRAL, CINAHL, and PsycINFO require institutional subscriptions/keys (note that Cochrane Reviews are indexed in PubMed and Europe PMC).
 
 ---
 
@@ -147,40 +156,22 @@ journal content *is* reachable — but only if you search for it correctly:
 Return results as a numbered reference list. For each paper:
 
 ```
-[N] Authors (Year). Title. *Journal* [or *Preprint: medRxiv/bioRxiv*]. DOI/URL.
-    → [1–2 sentence note: relevance, citation count, OA status, TL;DR, or preprint status]
+[N] Authors (Year). Title. *Journal* [or *Preprint: medRxiv/bioRxiv/arXiv/SciELO Preprints* or *WHO IRIS / Zenodo*]. DOI/URL.
+    -> [1-2 sentence note: relevance, citation count, OA status, TL;DR, or preprint/grey-lit status]
 ```
 
-- **Deduplicate** across databases (match on DOI first, then title+year).
-- Flag open-access papers with **[OA]**.
-- Flag preprints prominently: **[PREPRINT — not peer reviewed]**. If a published version exists, note the journal DOI.
-- If a paper has a very high citation count (>500) or influential-citation flag from Semantic Scholar, note it.
-- At the end, add a one-line summary: results count, databases queried, and any notable gaps.
+- **Deduplicate** across databases (match on DOI first, then normalized title+year; trials by NCT/ISRCTN/secondary ID).
+- Flag open-access papers with **[OA]**, preprints with **[PREPRINT - not peer reviewed]**, grey literature with **[GREY LIT]**, and any retracted work (`is_retracted: true`) prominently with **[RETRACTED]**.
+- List clinical trial registry hits in a separate sub-section with NCT/ISRCTN ID, status, phase, enrollment, and results flag.
+- End with a one-line summary: deduplicated counts, databases/registries queried, and any notable gaps (throttling or manual-search caveats).
 
 ---
 
 ## Practical tips
 
-- **Parallelise freely** — PubMed + OpenAlex + Semantic Scholar + medRxiv can all fire at once.
-- **PubMed Boolean is powerful**: use `AND`, `OR`, `NOT`, field tags (`[Title]`, `[MeSH Terms]`,
-  `[Author]`, `[Journal]`), and Publication Type filters (`Clinical Trial[pt]`,
-  `Systematic Review[pt]`, `Meta-Analysis[pt]`).
-- **MeSH terms** feed directly into `search_pubmed` — prefer them for clinical topics over
-  free text when precision matters.
-- **Date filtering**: PubMed uses `YYYY/MM/DD`; bioRxiv uses `YYYY-MM-DD`; OpenAlex uses
-  `publication_year:YYYY-YYYY` in the filter string.
-- **OpenAlex filter string**: `publication_year:2020-2026,open_access.is_oa:true` is a powerful
-  combined filter for recent OA papers.
-- **Europe PMC field tags**: `AUTH:surname`, `JOURNAL:"lancet"`, `DISEASE:"histoplasmosis"`.
-- **bioRxiv category for clinical/HIV/epidemiology work**: use `server="medrxiv"` — this covers
-  epidemiology, clinical trials, and public health preprints.
-- **Latin American topics: always add native-language terms.** OpenAlex/Crossref index most SciELO
-  journals, but an English-only query won't surface them — pass Spanish/Portuguese synonyms and/or a
-  `language:es`/`language:pt` OpenAlex filter. `search_scielo_preprints` is the only tool whose
-  keyword filter is already cross-language.
-- **Never imply LILACS was searched.** It has no API; if the task is a formal review, state plainly
-  that LILACS must be searched by hand at bvsalud.org.
-- **Preprint caution**: always label preprints clearly; mention if a published version was found or
-  if it is still under review.
-- If a search returns zero results, widen the query (drop field terms, try synonyms) and retry once.
-- Semantic Scholar's `tldr` field is machine-generated — include it when available for quick triage.
+- **PubMed Boolean & field tags:** Use `AND`, `OR`, `NOT`, field tags (`[Title]`, `[MeSH Terms]`, `[Author]`, `[Journal]`), and Publication Type filters (`Clinical Trial[pt]`, `Systematic Review[pt]`, `Meta-Analysis[pt]`). Prefer MeSH terms for clinical precision.
+- **Date formats:** PubMed uses `YYYY/MM/DD`; bioRxiv/medRxiv use `YYYY-MM-DD`; OpenAlex uses `publication_year:YYYY-YYYY` inside `--filter`.
+- **OpenAlex combined filter:** `--filter publication_year:2020-2026,open_access.is_oa:true` is a high-signal filter for recent open-access literature.
+- **Europe PMC field tags:** `AUTH:surname`, `JOURNAL:"lancet"`, `DISEASE:"histoplasmosis"`.
+- **Zero-results recovery:** If a search returns zero hits, widen the query (drop restrictive field tags, add synonyms) and retry once.
+- **Semantic Scholar TL;DR:** Machine-generated—useful for rapid triage, not a substitute for reading the abstract/full text.
