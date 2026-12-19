@@ -1,24 +1,7 @@
 ---
 name: my-professional-style
-description: >
-  Apply the user's professional style guide when creating or formatting any document,
-  presentation, or file. ALWAYS use this skill when the user asks to create a report,
-  brief, one-pager, slide deck, meeting materials, or any formal output (even if they
-  don't say "style guide"). Trigger whenever the user says things like "make it look
-  professional", "follow my style", "apply my branding", "format this properly", or any
-  time a .docx, .pdf, or .pptx file is being produced for external or formal internal
-  audiences. The system is minimalist, credibility-first, monochromatic red, Helvetica
-  Neue, white-background. Four registers: the full system (default), a Minimal
-  variant for lighter, text-led reading documents ("minimal", "lighter", "airy",
-  "easy on the eye"), an Ultraminimalist notch below it for the lightest, strictly
-  monochrome house output ("ultraminimalist", "no colour", "black and grey only"),
-  and a Publication variant for plain, monochromatic peer-reviewed journal manuscript
-  submissions and preprints ("manuscript", "submission", "for submission",
-  "publication variant", "preprint"); never use the Minimal, Ultraminimalist, or
-  Publication variants for branded external formal output, live decks, or
-  urgency-coded documents.
+description: 'Apply the user''s professional style guide when creating or formatting any document, presentation, or file. ALWAYS use when creating reports, briefs, one-pagers, slide decks, meeting materials, or formal .docx/.pdf/.pptx outputs (even if "style guide" isn''t mentioned), or when asked to "make it look professional", "follow my style", "apply my branding", or "format this properly". Minimalist, credibility-first, monochromatic red, Helvetica Neue, white-background system with four registers: Full (default); Minimal ("minimal", "lighter", "airy") for text-led reading docs; Ultraminimalist ("ultraminimalist", "no colour", "black and grey only") for strictly monochrome output; and Publication ("manuscript", "submission", "preprint", "publication variant") for peer-reviewed journal submissions. Never use Minimal, Ultraminimalist, or Publication for branded external output, live decks, or urgency-coded docs.'
 ---
-
 # Professional Style Guide
 
 This skill governs the visual and editorial standards for all professional files:
@@ -38,7 +21,7 @@ Four governing principles:
 
 Eleven rules sufficient for most outputs. Read the full sections below only when edge cases arise.
 
-1. **Background**: always white (`#FFFFFF`); never coloured
+1. **Background**: content backgrounds are always white (`#FFFFFF`); Dark Grey (`#2B2B2B`) or Deep Crimson (`#4A0A18`) full-bleed grounds are permitted only on cover, section-divider, closing, and chrome-free focal slides
 2. **Primary accent**: Signal Red `#C8102E`; structural roles only; max ~15% of any page or slide (~5% in the Minimal variant; see Minimal Variant)
 3. **Body text**: Helvetica Neue 9–10 pt, Mid Grey `#5A5A5A`
 4. **Headings**: Dark Grey `#2B2B2B`; section headings in UPPERCASE
@@ -125,12 +108,17 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 | Footer | 8 pt | Regular | `#999999` | — |
 
 **In-room delivery variant:** for decks presented live on a projected screen to a physical room
-(rather than read on individual devices), increase body text to 16-18 pt and slide titles to
-24-28 pt bold. Apply this variant whenever the user describes the deck as for a live session,
-workshop, or in-person meeting rather than an emailed or self-read document.
+(rather than read on individual devices), raise floors to: body text 18–20 pt, slide titles
+24–28 pt bold (keep to one line inside the header bar, or use the headerless title rule for
+longer claim titles), table cells 14–16 pt, and captions/footers 12–14 pt. Anti-downgrade rule:
+any text block of 25 characters or more outside a source/label cannot be styled at caption size
+to bypass the body floor. Apply this variant whenever the user describes the deck as for a live
+session, workshop, or in-person meeting rather than an emailed or self-read document.
 
 **Typography rules:**
-- Bold for structural emphasis (headings, tags); never italic
+- Bold for structural emphasis (headings, tags); no italic body blocks or decorative italics
+  (italics remain permitted for taxonomic binomials, statistical symbols, publication titles,
+  non-English terms, and restrained inline emphasis)
 - Avoid underline (implies hyperlink)
 - Line spacing: 1.15× for body text; 1.0× for labels and tags
 - Paragraph spacing: 6 pt after each paragraph
@@ -163,6 +151,11 @@ workshop, or in-person meeting rather than an emailed or self-read document.
 - **Two columns:** structured info cards (docs) or comparison slides (pptx); always separated by a 0.5 pt Rule Grey line
 - **Three columns:** only for data-dense reference slides; never in documents
 - **Tables:** always use Light Grey row fills; Rule Grey borders, 0.5 pt
+- **Slide rhythm and chrome-free focal beats (pptx):** hold grid and element positions steady
+  across direct comparisons or multi-step continuations, and vary layout when the slide's
+  rhetorical function shifts. Every 4–5 slides, a deck may drop the 2.9 cm header bar for a
+  chrome-free focal slide (single research question, hero statistic with source, pull quote,
+  or full-width annotated chart/diagram) on White, Dark Grey, or Deep Crimson ground.
 
 ---
 
@@ -462,6 +455,12 @@ rules) with the following overrides relative to the Ultraminimalist variant:
 
 **Photography:** Apply subtle Mid Grey overlay (40% opacity) to harmonise with palette. Avoid brightly coloured or heavily filtered images. No generic stock business photography. Prefer documentary or reportage aesthetics: images that establish context, show operational reality, or ground a claim. When human subjects appear, composition must preserve dignity and specificity. No staged imagery. No aspirational or abstract stock. Photography must never occlude header bars, titles, or other structural text. A full-bleed photo requires both the existing Mid Grey 40% overlay AND explicit z-ordering beneath all text and chrome layers. Treat any occlusion of legible text as a defect requiring the image be resized, cropped, or the overlay strengthened.
 
+**No text inside images & framing:** do not paste screenshots, scanned book figures, or pre-made
+raster diagrams into slides or reports; rebuild data visuals as native charts, diagrams, or
+tables. Exception: when the primary document itself is the subject (e.g. a historical map,
+title page, or archival form). Do not repeat the same photograph across multiple slides, and
+never crop human portraits into narrow horizontal or vertical strips.
+
 **Diagrams & process flows:**
 - Boxes: Light Grey fill, 2 mm corner radius, no stroke or Rule Grey stroke
 - Arrows: Signal Red, 1.5 pt, no decorative arrowheads
@@ -525,6 +524,7 @@ default only in its absence.
 | Footer text | Sentence case | "MSF SAMU | Internal brief" |
 
 Note: UPPERCASE in section and sub-headings applies to the heading label only, never to running body text that follows it. **Publication variant override:** use sentence case for all section headings and sub-headings in the Publication variant.
+**Long-heading exception (Minimal and Academic):** keep UPPERCASE for short structural labels (1–3 words), tags, and pills; sentence case is permitted for longer descriptive headings or sub-headings (4+ words) where ALL CAPS reduces readability.
 
 ---
 
@@ -552,6 +552,7 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 - Avoid superlatives ("groundbreaking", "unprecedented", "transformative") in any structural label
 
 **Writing style:**
+- **Verbatim mode:** when the user supplies finalized, co-authored, institutional, or quoted text to format without rewriting, preserve wording verbatim; apply visual styling and layout only, and flag editorial conflicts (such as em-dashes or typos) as notes rather than silently editing.
 - Be direct and specific; avoid filler phrases ("It is important to note…", "It should be noted that…")
 - Use active voice wherever possible
 - Define acronyms on first use; spell out in titles
@@ -559,6 +560,11 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 - Every sentence must carry a claim, a figure, or an instruction. Remove sentences that only restate what a heading already says.
 - Prefer short paragraphs (3–4 sentences maximum) and clear topic sentences
 - Questions work well to frame analytical sections, but must be answered within the same section
+
+**Pre-delivery visual QA (slides and formatted outputs):**
+- Never claim visual quality passed unless rendered pages or slides were actually inspected; if no visual inspection ran, state that explicitly.
+- Log review findings only as concrete defects (text overlap, clipped portraits, illegible labels, text inside images, header overflow); avoid empty adjectives ("clean", "modern", "elegant").
+- When build scripts are used, lint mechanically for banned punctuation (em-dashes) and superlatives rather than relying on manual rereading alone.
 
 **Numbers:**
 - Spell out one through nine; use numerals for 10 and above
