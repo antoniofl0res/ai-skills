@@ -1,6 +1,6 @@
 ---
 name: my-professional-style
-description: 'Apply the user''s professional style guide when creating or formatting any document, presentation, or file. ALWAYS use when creating reports, briefs, one-pagers, slide decks, meeting materials, or formal .docx/.pdf/.pptx outputs (even if "style guide" isn''t mentioned), or when asked to "make it look professional", "follow my style", "apply my branding", or "format this properly". Minimalist, credibility-first, monochromatic red, Helvetica Neue, white-background system with four registers: Full (default); Minimal ("minimal", "lighter", "airy") for text-led reading docs; Ultraminimalist ("ultraminimalist", "no colour", "black and grey only") for strictly monochrome output; and Publication ("manuscript", "submission", "preprint", "publication variant") for peer-reviewed journal submissions. Never use Minimal, Ultraminimalist, or Publication for branded external output, live decks, or urgency-coded docs.'
+description: 'Apply the user''s professional style guide when creating or formatting any document, presentation, or file. ALWAYS use when creating reports, briefs, one-pagers, slide decks, meeting materials, or formal .docx/.pdf/.pptx outputs (even if "style guide" isn''t mentioned), or when asked to "make it look professional", "follow my style", "apply my branding", or "format this properly". Minimalist, credibility-first, monochromatic red, Helvetica Neue, white-background system with four registers: Full (default); Minimal ("minimal", "lighter", "airy") for text-led reading docs and long-form analytical reports; Ultraminimalist ("ultraminimalist", "no colour", "black and grey only") for strictly monochrome output; and Publication ("manuscript", "submission", "preprint", "publication variant") for peer-reviewed journal submissions. Never use Minimal, Ultraminimalist, or Publication for branded external output, live decks, or urgency-coded docs.'
 ---
 # Professional Style Guide
 
@@ -24,14 +24,14 @@ Eleven rules sufficient for most outputs. Read the full sections below only when
 1. **Background**: content backgrounds are always white (`#FFFFFF`); Dark Grey (`#2B2B2B`) or Deep Crimson (`#4A0A18`) full-bleed grounds are permitted only on cover, section-divider, closing, and chrome-free focal slides
 2. **Primary accent**: Signal Red `#C8102E`; structural roles only; max ~15% of any page or slide (~5% in the Minimal variant; see Minimal Variant)
 3. **Body text**: Helvetica Neue 9–10 pt, Mid Grey `#5A5A5A`
-4. **Headings**: Dark Grey `#2B2B2B`; section headings in UPPERCASE
+4. **Headings**: Dark Grey `#2B2B2B`; section headings in UPPERCASE (sentence case in Publication variant; 4+ word exception in Minimal/Academic)
 5. **Header bar**: choose variant by audience (see Header Variants below)
 6. **Bullets**: en dash (–) in Signal Red; bullet body in Mid Grey
-7. **Chart primary series**: Signal Red `#C8102E`; any chart with 3+ series must add a dash/shape secondary cue
+7. **Chart primary series**: Signal Red `#C8102E`; any chart with 3+ series must add a dash/shape secondary cue (see escape hatch for multi-hue analytical figures)
 8. **Status semantics**: Deep Crimson = critical, Signal Red = alert, Muted Rose = flagged, Grey = OK/baseline
 9. **Vivid Red `#D94055`**: interactive/hover states only; never use in print or static documents
-10. **Palette is closed**: 13 named entries only; never introduce new colours
-11. **Register**: full system by default; switch to the Minimal variant (see Minimal Variant) for text-led reading documents or when the user asks for a lighter look; one notch further, switch to the Ultraminimalist variant (see Ultraminimalist Variant) when the user asks for the lightest possible house look or strictly black-and-grey output; switch to the Publication variant (see Publication Variant) when preparing a plain, monochromatic manuscript for journal submission or preprint. Register exclusions (branded external formal output, live decks, urgency-coded documents) take precedence over trigger words
+10. **Palette is closed**: 14 named entries only for house chrome and 1–4 series house charts; never introduce new colours (see scientific multi-hue escape hatch under Charts & Data Visualisation)
+11. **Register**: full system by default; switch to the Minimal variant for text-led reading documents, long-form analytical reports, or when the user asks for a lighter look; one notch further, switch to the Ultraminimalist variant when the user asks for the lightest possible house look or strictly black-and-grey output; switch to the Publication variant when preparing a plain, monochromatic manuscript for journal submission or preprint. Register exclusions (live decks, urgency-coded documents, and branded institutional one-pagers) take precedence over trigger words
 
 ---
 
@@ -59,6 +59,7 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 |---|---|---|
 | Dark Grey | `#2B2B2B` | All titles, headings, section labels |
 | Mid Grey | `#5A5A5A` | Body text, captions, badge labels, subtitles |
+| Muted Grey | `#767676` | Footers, secondary captions, chart source notes (4.54:1 on white; lightest WCAG AA neutral) |
 | Light Grey | `#F2F2F2` | Card/section backgrounds, table row fills, callout boxes |
 | Rule Grey | `#D0D0D0` | Divider lines, column rules, badge borders, table borders, chart reference lines |
 | White | `#FFFFFF` | Page/slide backgrounds; text on red fills |
@@ -67,7 +68,7 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 
 - Red fills must not cover more than ~15% of any page or slide (~5% in the Minimal variant). The budget governs header bars, accent bars, pills, and synthesis-bar fills; chart series follow the chart series palette and are not counted against it
 - Red must never be used for running body text
-- Palette is closed; do not introduce new colours
+- Palette is closed for house chrome and 1–4 series house charts; do not introduce new colours outside the scientific multi-hue escape hatch
 - All text/background combos must meet WCAG AA contrast (4.5:1 minimum)
 - Never use pure black (`#000000`); use Dark Grey (`#2B2B2B`)
 - No gradients, drop shadows, or glow effects
@@ -84,28 +85,28 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 
 | Role | Size | Weight | Colour | Case |
 |---|---|---|---|---|
-| Document title | 22 pt | Bold | Dark Grey | Title Case |
+| Document title | 22 pt | Bold | Dark Grey | Sentence case |
 | Section heading | 11 pt | Bold | Dark Grey | UPPERCASE |
 | Sub-heading | 9 pt | Bold | Dark Grey | UPPERCASE |
 | Body text | 9–10 pt | Regular | Mid Grey | Sentence case |
 | Category tag / pill | 8.5 pt | Bold | White on Red | UPPERCASE |
 | Badge / meta label | 7.5 pt | Regular | Mid Grey | Sentence case |
-| Caption / footnote | 7.5 pt | Regular | `#999999` | Sentence case |
+| Caption / footnote | 7.5 pt | Regular | Muted Grey `#767676` | Sentence case |
 | Header bar subtitle | 8 pt | Regular | Pale Red | Sentence case |
-| Footer text | 7 pt | Regular | `#999999` | Sentence case |
+| Footer text | 7 pt | Regular | Muted Grey `#767676` | Sentence case |
 
 ### Presentation scale (PPTX — 16:9 Widescreen)
 
 | Role | Size | Weight | Colour | Case |
 |---|---|---|---|---|
-| Slide title | 28–32 pt | Bold | White on Red | Title Case |
+| Slide title | 28–32 pt | Bold | White on Red | Sentence case |
 | Section label / tag | 10 pt | Bold | White on Red | UPPERCASE |
-| Sub-heading | 14 pt | Bold | Dark Grey | Title Case |
+| Sub-heading | 14 pt | Bold | Dark Grey | Sentence case |
 | Body text | 11 pt | Regular | Mid Grey | Sentence case |
 | Callout / highlight | 11 pt | Bold | Signal Red | Sentence case |
-| Caption / footnote | 8 pt | Regular | `#999999` | Sentence case |
+| Caption / footnote | 8 pt | Regular | Muted Grey `#767676` | Sentence case |
 | Speaker notes | 10 pt | Regular | Mid Grey | — |
-| Footer | 8 pt | Regular | `#999999` | — |
+| Footer | 8 pt | Regular | Muted Grey `#767676` | — |
 
 **In-room delivery variant:** for decks presented live on a projected screen to a physical room
 (rather than read on individual devices), raise floors to: body text 18–20 pt, slide titles
@@ -201,15 +202,15 @@ Rounded rectangle, 3 mm corner radius, Light Grey fill, no stroke.
 
 ### Timeline / Roadmap
 
-Use for a sequence of dated milestones or phases, e.g. a product pipeline or rollout schedule. A horizontal centre line (`#D0D0D0`, 1 pt) with circular nodes (7-9mm) spaced along it. Node fill colour drawn from severity/status pill stops: use Signal Red for near-term, Muted Rose for mid-term, Deep Crimson for past or urgent. Short dotted connector leaders (`#D0D0D0`, distinct from solid 0.5pt dividers elsewhere, dotted exception justified as connector-only) run from a node up or down to a small callout card, alternating above/below the line to avoid collision. Each callout card is a compact Section Card: label + bold heading + 1-2 line body. May close with a full-width synthesis bar beneath (see Sandwich Synthesis Bars below).
+Use for a sequence of dated milestones or phases, e.g. a product pipeline or rollout schedule. A horizontal centre line (`#D0D0D0`, 1 pt) with circular nodes (7–9 mm) spaced along it. Node fill colour drawn from severity/status pill stops: use Signal Red for near-term, Muted Rose for mid-term, Deep Crimson for past or urgent. Short dotted connector leaders (`#D0D0D0`, distinct from solid 0.5 pt dividers elsewhere, dotted exception justified as connector-only) run from a node up or down to a small callout card, alternating above/below the line to avoid collision. Each callout card is a compact Section Card: label + bold heading + 1–2 line body. May close with a full-width synthesis bar beneath (see Sandwich Synthesis Bars below).
 
 ### Mirrored Two-Track Paired-Column Layout
 
-Two columns of equal width separated by the existing 0.5pt Rule Grey divider (per Grid & Columns). Each column topped by its own small header bar (reuses Category Pill or a slim solid-fill strip, not a full Header Bar variant since "one variant per document" is reserved for the page header). Matched rows of cards run down each column in lockstep (same row height across both columns at each row index) so each left card visually pairs with its right counterpart. Example uses: problem/response, current-state/target-state, capability/discussion-prompt. Do not use when the two sides are not genuinely paired item-by-item; use a single column instead.
+Two columns of equal width separated by the existing 0.5 pt Rule Grey divider (per Grid & Columns). Each column topped by its own small header bar (reuses Category Pill or a slim solid-fill strip, not a full Header Bar variant since "one variant per document" is reserved for the page header). Matched rows of cards run down each column in lockstep (same row height across both columns at each row index) so each left card visually pairs with its right counterpart. Example uses: problem/response, current-state/target-state, capability/discussion-prompt. Do not use when the two sides are not genuinely paired item-by-item; use a single column instead.
 
 ### Field-Labeled Comparison Card
 
-A Section Card variant for comparing 2-4 entities side by side (e.g. countries, products, options) on the same set of fields. Header: small status dot (5mm circle, colour from severity/status stops) + a coloured label pill (reuse Category Pills spec) on one line, then the entity's bold name below. Body: 2-4 internally labeled subsections, each: an UPPERCASE field label (use the guide's existing sub-heading UPPERCASE convention, not small caps) in Mid Grey, a thin Rule Grey divider beneath it, then 1-2 lines of body text.
+A Section Card variant for comparing 2–4 entities side by side (e.g. countries, products, options) on the same set of fields. Header: small status dot (5 mm circle, colour from severity/status stops) + a coloured label pill (reuse Category Pills spec) on one line, then the entity's bold name below. Body: 2–4 internally labeled subsections, each: an UPPERCASE field label (use the guide's existing sub-heading UPPERCASE convention, not small caps) in Mid Grey, a thin Rule Grey divider beneath it, then 1–2 lines of body text.
 
 ### Category Pills / Tags
 
@@ -239,22 +240,19 @@ Rounded rectangle, 1.5 mm corner radius, White fill, 0.7 pt Mid Grey stroke.
 0.5 pt Rule Grey line running full content width above footer text.
 - Left: Author or organisation name | Document context
 - Right: Document title or page number
-- Font: Helvetica 7 pt, `#999999`
+- Font: Helvetica 7 pt, Muted Grey `#767676`
 
 ### Slide Footer (Presentations)
 0.5 pt Rule Grey line above footer zone.
-- Left: Event, project, or organisation name; Helvetica 8 pt, `#999999`
-- Right: Slide number; Helvetica 8 pt, `#999999`
+- Left: Event, project, or organisation name; Helvetica 8 pt, Muted Grey `#767676`
+- Right: Slide number; Helvetica 8 pt, Muted Grey `#767676`
 
 ### Callout Boxes (both formats)
 Light Grey background, 3 mm corner radius, 2 mm left accent bar in Signal Red.
 - Use sparingly for key takeaways, warnings, or critical data points
 - Font: Helvetica-Bold 9 pt, Dark Grey for label; Regular for body text
 - For critical callouts: use Whisper (`#FDF0F1`) background with Deep Crimson accent bar
-- Callout content must be self-contained and intelligible without external context. Do not anchor
-  a callout to a specific source document, dataset, or prior conversation the audience may not have
-  seen; state the transferable lesson or finding instead. If a callout currently reads as a private
-  reference, rewrite it as a generic, labelled principle before shipping.
+- Callout content must be self-contained and intelligible without external chat context. Avoid opaque session references (such as "the file uploaded earlier" or "our previous chat"); cite named studies, cohorts, datasets, and dates explicitly when anchoring a finding.
 
 ### Sandwich Synthesis Bars
 
@@ -271,11 +269,14 @@ A full-width variant of a Callout Box, not a separate component. Reuses Callout 
 | Slide deck | PPTX | Presentations, workshops, meetings |
 | Data summary | XLSX | Tabular data, trackers, structured outputs |
 | Reference card | PDF | Field guides, checklists, quick-reference tools |
+| Research / Markdown draft | MD | Protocols, systematic/scoping review drafts, study guides (when paired with Markdown-first skills) |
+
+**Markdown-first compatibility:** when a companion research skill specifies Markdown (`.md`) as the primary output (e.g., `prisma-systematic-review`, `evidence-distiller`), apply only the editorial, casing, punctuation, citation, and file-naming rules here. Do not convert `.md` to `.docx` or `.pdf` unless the user explicitly requests those formats.
 
 **Length guidelines:**
 - One-pager: 1 page (strictly)
 - Executive brief: 2–3 pages
-- Full report: no limit, but each section starts on a new page (sections flow continuously in the Ultraminimalist and Publication variants; in the Publication variant, References start on a new page)
+- Full report: no limit, but each section starts on a new page (sections flow continuously in the Minimal, Ultraminimalist, and Publication variants; in the Publication variant, References start on a new page)
 - Slide deck: 1 idea per slide; ~10–15 slides for a 15-min talk
 
 ---
@@ -292,7 +293,7 @@ A full-width variant of a Callout Box, not a separate component. Reuses Callout 
 - Checklists: use ✓ (White on Signal Red) or ✗ (White on Deep Crimson) only when state carries meaning
 
 **Do not:**
-- Use standard round bullets (•)
+- Use standard round bullets (•) outside the Publication variant
 - Use UPPERCASE text in bullet content
 - Exceed 2 lines per bullet in presentations
 
@@ -314,9 +315,13 @@ A full-width variant of a Callout Box, not a separate component. Reuses Callout 
 
 ## Charts & Data Visualisation
 
-### Series Palette
+### Scope: House Charts vs. Preserved Analytical Pipeline Figures
 
-The chart palette is monochromatic. Use stops in order; do not skip entries.
+The series palette, `General Chart Rules`, and register-specific chart-recolor overrides (`Minimal`, `Ultraminimalist`) govern **newly generated house charts** only. Finalized figures already produced by a reproducible analytical pipeline (R `ggplot2`/`survminer`/`metafor`, Python `matplotlib`/`seaborn`, Stata, Julia, or `prisma_flow_svg.py`) are **exempt** from restyling, recoloring, and rebuilding as native charts: embed them as-is unless the user explicitly asks to restyle them (using SVG for Markdown/HTML/LaTeX or >=300 DPI PNG for DOCX/PPTX). Keep defect QA active: flag genuine rendering defects (clipped labels, overlapping text, illegible font size, <300 DPI in DOCX/PPTX) to fix in the source script rather than rebuilding inside the document.
+
+### Series Palette (New House Charts)
+
+The house chart palette is monochromatic. Use stops in order; do not skip entries.
 
 | Series | Hex | Name |
 |---|---|---|
@@ -328,13 +333,15 @@ The chart palette is monochromatic. Use stops in order; do not skip entries.
 
 **Accessibility rule (mandatory for 3+ series):** Pair each red series with a distinct secondary visual cue. Use either dash pattern (solid / dashed / dotted / dash-dot) or marker shape (circle / square / triangle / diamond). Never rely on colour stop alone for series identification in print or export.
 
-### General Chart Rules
+**Scientific multi-hue escape hatch:** For newly created research figures, a colorblind-safe palette (e.g., Okabe-Ito or Viridis) or domain-standard semantic encoding is permitted **only** under one of four triggers: (a) 5 or more unordered categorical series, (b) continuous or diverging scales (e.g., heatmaps, choropleths), (c) domain-standard semantic encodings (e.g., RoB 2 traffic lights), or (d) preserved pipeline/journal figures (above). Routine 1–4 series house charts must stay monochromatic red.
+
+### General Chart Rules (New House Charts)
 - Chart background: White or Light Grey; never coloured
 - Gridlines: Rule Grey, 0.3 pt, horizontal only
 - Axis labels: Helvetica 8 pt, Mid Grey
-- Data labels (if shown): Helvetica-Bold 8 pt, matching series colour
+- Data labels (if shown): Helvetica-Bold 8 pt, matching series colour (Dark Grey in Minimal/Ultraminimalist)
 - Chart title: Helvetica-Bold 10 pt, Dark Grey, above the chart
-- Source / note: Helvetica 7 pt, `#999999`, below the chart
+- Source / note: Helvetica 7 pt, Muted Grey `#767676`, below the chart
 
 **Chart type selection:**
 - Bar / column → comparisons between categories
@@ -346,11 +353,11 @@ The chart palette is monochromatic. Use stops in order; do not skip entries.
 
 ## Minimal Variant (Light Register)
 
-A lighter expression of the same system, for outputs that are read rather than presented: internal memos and notes, analytical reports, academic handouts, long-form documents consumed on screen. It keeps the identity (white ground, Helvetica Neue, grey text hierarchy, Signal Red as the only working accent, closed palette) and removes the heavier chrome.
+A lighter expression of the same system, for outputs that are read rather than presented: internal memos and notes, analytical reports (including long-form external working papers), academic handouts, and long-form documents consumed on screen. It keeps the identity (white ground, Helvetica Neue, grey text hierarchy, Signal Red as the only working accent, closed palette) and removes the heavier chrome.
 
 **Use it when:** the user asks for a lighter look ("minimal", "airy", "clean", "easy on the eye"); the document is text-led and longer than a one-pager; or the audience reads rather than scans.
 
-**Exclusions take precedence over trigger words.** Do not use the Minimal variant for external formal output, decks presented live, SITREPs or anything urgency-coded, or one-pagers where the full system's structure aids scanning, even if a trigger word appears.
+**Exclusions take precedence over trigger words.** Do not use the Minimal variant for decks presented live, SITREPs or anything urgency-coded, or branded institutional one-pagers where the full system's structure aids scanning, even if a trigger word appears.
 
 All editorial rules (casing, punctuation, em-dash ban, numbers, file naming) apply unchanged. Only the elements below change; everything else inherits the base system, with one general override: **in the Minimal variant, any base component that calls for filled pills, Section Cards, solid-fill bars, or header fills renders instead as plain white, text, and hairline rules with severity dots** (Sandwich Synthesis Bars use Light Grey or Whisper fill with Signal Red text, never solid red).
 
@@ -363,10 +370,11 @@ All editorial rules (casing, punctuation, em-dash ban, numbers, file naming) app
 | Callouts | Light Grey fill + 2 mm accent bar | Whisper `#FDF0F1` fill, no accent bar, 3 mm radius; UPPERCASE tag 7.5 pt Signal Red (FINDING / RECOMMENDATION / ALERT / NOTE per base severity semantics) |
 | Category pills / meta badges | Filled pills + badges | Removed: status becomes a 2 mm dot followed by the UPPERCASE label in Mid Grey 7.5 pt. Dot colours: Deep Crimson = critical, Signal Red = alert, Muted Rose = flagged, Mid Grey = OK/baseline, Dark Grey = closed/inactive; never a Light Grey dot on white |
 | Tables | Signal Red header fill, White text | White header row, Dark Grey Helvetica-Bold 9 pt, single 0.75 pt Signal Red rule below the header row only; data rows alternate White / Whisper `#FDF0F1`; all other borders Rule Grey 0.5 pt |
-| Charts | Series order: Signal Red, Deep Crimson, Muted Rose, Blush | For this register only, replace the base series order with Signal Red, Muted Rose, Blush, Rule Grey; do not use Deep Crimson as a chart series here; the 3+ series accessibility rule is unchanged; data labels are Dark Grey 8 pt, never Muted Rose, Blush, or Rule Grey (those stops fail AA contrast as text on white) |
+| Charts (new house charts only) | Series order: Signal Red, Deep Crimson, Muted Rose, Blush | For newly created house charts only, replace the base series order with Signal Red, Muted Rose, Blush, Rule Grey; do not use Deep Crimson as a chart series here; the 3+ series accessibility rule and scientific escape hatch apply; data labels are Dark Grey 8 pt, never Muted Rose, Blush, or Rule Grey (those stops fail AA contrast as text on white). Do not recolor preserved pipeline figures. |
 | Deck title block (pptx) | White title 28–32 pt on red bar | Dark Grey 28–32 pt title in the top safe zone (1.4 cm); 1 mm Signal Red rule immediately beneath the title text; no red bar; section labels become Signal Red UPPERCASE 10 pt text |
 | Body text (docs) | 9–10 pt, 1.15× line spacing | 10 pt, 1.3× line spacing, 8 pt space after paragraphs |
-| Captions, footnotes, footers | 7–8 pt, `#999999` | Mid Grey `#5A5A5A`: this register is text-led, so small text must hold AA contrast |
+| Pagination (docs) | Each section starts on a new page | Continuous flow |
+| Captions, footnotes, footers | 7–8 pt, Muted Grey `#767676` | Mid Grey `#5A5A5A`: this register is text-led, so small text holds higher contrast |
 | Bullets | Red en dash | Unchanged (signature element) |
 
 **Minimal does not mean sparse content:** the writing, quantification, sourcing, and accessibility rules are identical; only the visual weight drops.
@@ -378,10 +386,9 @@ All editorial rules (casing, punctuation, em-dash ban, numbers, file naming) app
 ## Ultraminimalist Variant (Lightest Register)
 
 One notch below the Minimal variant: the same text-led register stripped of all colour and its
-remaining chrome. The output uses the neutral scale only — Dark Grey, Mid Grey, Light Grey,
-Rule Grey, White, and `#999999` — with no red or any other hue anywhere. This overrides the
-Minimal variant's "Signal Red as the only working accent" and its red en-dash bullet signature,
-and the full-system rule that report sections start on a new page.
+remaining chrome. The output uses the neutral scale only — Dark Grey, Mid Grey, Muted Grey,
+Light Grey, Rule Grey, and White — with no red or any other hue anywhere. This overrides the
+Minimal variant's "Signal Red as the only working accent" and its red en-dash bullet signature.
 
 **Use it when:** the user asks for "ultraminimalist", the lightest possible look, or a strictly
 monochrome output ("no colour", "black and grey only"), typically for text-led reading documents.
@@ -400,9 +407,9 @@ Everything inherits the Minimal variant (which inherits the base system) except:
 | Callouts | Whisper `#FDF0F1` fill, UPPERCASE tag 7.5 pt Signal Red | No fill; 0.5 pt Rule Grey hairline above and below the callout; UPPERCASE tag bold Dark Grey 7.5 pt (severity is carried by the tag word alone: FINDING / RECOMMENDATION / ALERT / NOTE) |
 | Status dots | 2 mm severity dots in red-family stops | Monochrome: 2 mm dots in Dark Grey, with the UPPERCASE label carrying the severity semantics |
 | Tables | White header row with a Signal Red rule below; White / Whisper alternating rows | Booktabs style: 0.75 pt Rule Grey rule at the top of the table and below the header row, 0.5 pt Rule Grey rule at the bottom; no vertical borders, no inner row rules, no fills of any kind; numbers right-aligned |
-| Pagination (docs) | Full-report rule stands: each section starts on a new page | Removed: sections flow continuously with no forced page breaks |
+| Pagination (docs) | Continuous flow | Continuous flow with no forced page breaks |
 | Deck title block (pptx) | Dark Grey title with a 1 mm Signal Red rule beneath; Signal Red section labels | 0.5 pt Rule Grey hairline beneath the title; section labels Dark Grey UPPERCASE 10 pt |
-| Charts | Red series order with Muted Rose and Blush | Prefer no charts in this register; if data must be charted, use grey stops only (Dark Grey primary, Mid Grey, Light Grey, Rule Grey reference) with the 3+ series accessibility rule unchanged and Dark Grey data labels |
+| Charts (new house charts only) | Red series order with Muted Rose and Blush | Prefer no charts in this register; if a new house chart is created, use grey stops only (Dark Grey primary, Mid Grey, Light Grey, Rule Grey reference) with the 3+ series accessibility rule unchanged and Dark Grey data labels. Do not recolor preserved pipeline figures. |
 
 Sandwich synthesis bars, if used, take a Light Grey fill with Dark Grey text and a 0.5 pt Rule
 Grey hairline above and below. Typographic scale, spacing, masthead and footer structure, and
@@ -428,18 +435,16 @@ monochromatic manuscript layout.
 **Exclusions:** never use the Publication variant for branded MSF/institutional reports,
 operational briefs, SITREPs, slide decks, or one-pagers (use the Full or Minimal registers).
 
-Everything is plain, neutral monochrome (`#1A1A1A` primary text/headings; `#4A4A4A` / `#666666`
-muted grey only for metadata and running header/footer; zero colour, zero fills, zero decorative
-rules) with the following overrides relative to the Ultraminimalist variant:
+Everything is plain, neutral monochrome for manuscript typography, rules, and tables (`#1A1A1A` primary text/headings; `#4A4A4A` / `#666666` muted grey only for metadata and running header/footer; zero colour, zero fills, zero decorative rules). Embedded figures produced by the research pipeline may retain colorblind-safe or semantic palettes per the scientific multi-hue escape hatch. Overrides relative to the Ultraminimalist variant:
 
 | Element | Ultraminimalist variant | Publication variant |
 |---|---|---|
 | Audience / purpose | House text-led reading documents | Peer-reviewed journal submissions and preprints (DOCX) |
-| Colour & fills | Neutral palette (`#2B2B2B`, `#5A5A5A`, `#F2F2F2`, `#D0D0D0`); Light Grey synthesis fills allowed | Strictly monochrome (`#1A1A1A` primary; `#4A4A4A` / `#666666` muted header/footer/meta); zero fills, shading, or borders |
+| Colour & fills | Neutral palette (`#2B2B2B`, `#5A5A5A`, `#767676`, `#F2F2F2`, `#D0D0D0`); Light Grey synthesis fills allowed | Strictly monochrome for text, rules, and tables (`#1A1A1A` primary; `#4A4A4A` / `#666666` muted header/footer/meta); zero fills, shading, or borders. Pipeline figures follow the escape hatch. |
 | Margins (A4 / Letter) | 22 mm left/right; 18 mm top; 14 mm bottom | 25.4 mm (1 inch) on all four sides |
 | Typography & spacing | Bahnschrift SemiBold + Segoe UI (or Helvetica Neue); 10 pt body, 1.3× line spacing, 8 pt after | `Segoe UI 11 pt` body (or `Times New Roman 12 pt` when a target journal specifies serif); **1.5× line spacing** (`2.0×` if requested by journal), left-aligned (ragged right), 6 pt after; Title 15 pt bold, H1 12 pt bold, H2 11 pt bold |
 | Heading casing | UPPERCASE Dark Grey | **Sentence case** for Title, H1, and H2 (preserving acronyms and proper nouns) |
-| Italics & punctuation | House ban on italics and em-dashes stands | **Scholarly typography restored:** italics permitted for journal/book titles, taxonomic binomials, and manuscript emphasis; standard manuscript punctuation permitted |
+| Italics & punctuation | House ban on em-dashes and decorative italics stands (scholarly italics permitted) | **Scholarly typography restored:** italics permitted for journal/book titles, taxonomic binomials, and manuscript emphasis; standard manuscript punctuation permitted |
 | Header & footer | Text masthead + 0.5 pt Rule Grey hairline; footer with 0.5 pt top rule | No masthead and no horizontal rules; plain right-aligned running short title in header (`9 pt` `#666666`, suppressed on Page 1 via `titlePage`); plain footer (`8.5 pt` `#666666`) with version/date left and `Page X of Y` right |
 | Title block & metadata | Minimal status dot + title | Plain italic article-type label (`Narrative review`, `Original article`), sentence-case title, and document metadata (add `Authors / Affiliations` only if provided or requested) |
 | Pagination | Continuous flow throughout | Abstract and Keywords flow into Section 1 continuously (or Page 1 title block if author list is included); body sections flow continuously with `keepNext`; **References start on a new page** |
@@ -455,13 +460,9 @@ rules) with the following overrides relative to the Ultraminimalist variant:
 
 **Photography:** Apply subtle Mid Grey overlay (40% opacity) to harmonise with palette. Avoid brightly coloured or heavily filtered images. No generic stock business photography. Prefer documentary or reportage aesthetics: images that establish context, show operational reality, or ground a claim. When human subjects appear, composition must preserve dignity and specificity. No staged imagery. No aspirational or abstract stock. Photography must never occlude header bars, titles, or other structural text. A full-bleed photo requires both the existing Mid Grey 40% overlay AND explicit z-ordering beneath all text and chrome layers. Treat any occlusion of legible text as a defect requiring the image be resized, cropped, or the overlay strengthened.
 
-**No text inside images & framing:** do not paste screenshots, scanned book figures, or pre-made
-raster diagrams into slides or reports; rebuild data visuals as native charts, diagrams, or
-tables. Exception: when the primary document itself is the subject (e.g. a historical map,
-title page, or archival form). Do not repeat the same photograph across multiple slides, and
-never crop human portraits into narrow horizontal or vertical strips.
+**No text inside images & framing:** do not paste screenshots of charts, scanned book figures, or ad-hoc web raster diagrams into slides or reports; rebuild those as native charts, diagrams, or tables. **Exceptions:** (1) primary archival documents when the document itself is the subject (e.g. a historical map, title page, or archival form); (2) finalized analytical figures generated by a reproducible research pipeline (R, Python, Stata, Julia, or `prisma_flow_svg.py` outputs such as forest plots, survival/competing-risk curves, DAGs, PRISMA diagrams, and simulation plots) — embed as SVG for Markdown/HTML/LaTeX or >=300 DPI PNG for DOCX/PPTX without rerendering or restyling unless the user asks. Do not repeat the same photograph across multiple slides, and never crop human portraits into narrow horizontal or vertical strips.
 
-**Diagrams & process flows:**
+**Diagrams & process flows (new house diagrams):**
 - Boxes: Light Grey fill, 2 mm corner radius, no stroke or Rule Grey stroke
 - Arrows: Signal Red, 1.5 pt, no decorative arrowheads
 - Labels: Helvetica 9 pt, Dark Grey
@@ -503,16 +504,10 @@ not infographic-ify content that is just a flat list.
 
 The table below is authoritative. When generating or editing any text, verify each element against it before output. Resolve all conflicts in favour of this table, not the typography scale tables.
 
-**Standing override:** if the user has a global rule mandating sentence case for all titles and
-headings (checked in their CLAUDE.md or equivalent standing instructions), that rule takes
-precedence over the Title Case entries below for Document title and Slide title. Apply sentence
-case to titles whenever such an override is in force; this table's Title Case guidance is the
-default only in its absence.
-
 | Element | Case | Examples |
 |---|---|---|
-| Document title | Title Case | "Field Brief on LA ART Rollout" |
-| Slide title | Title Case | "Access Gaps in Sub-Saharan Africa" |
+| Document title | Sentence case | "Field brief on LA ART rollout" |
+| Slide title | Sentence case | "Access gaps in sub-Saharan Africa" |
 | Section heading | UPPERCASE | "CLINICAL FINDINGS" |
 | Sub-heading | UPPERCASE | "DOSING SCHEDULE" |
 | Body text | Sentence case | "Uptake increased by 34% across sites." |
@@ -530,7 +525,7 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 
 **Punctuation rules:**
 
-**No em-dashes (Full, Minimal, and Ultraminimalist variants).** The em-dash (`—`) is not used anywhere in the house style registers. When drafting or editing in those registers, replace it as follows:
+**No em-dashes (Full, Minimal, and Ultraminimalist variants).** The em-dash (`—`) is not used anywhere in newly drafted prose in those registers. Replace it as follows:
 
 | Em-dash function | Replacement |
 |---|---|
@@ -539,7 +534,7 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 | Parenthetical insertion | Comma pair or parentheses |
 | Abrupt break or contrast | Restructure the sentence |
 
-**En-dash exception:** the en dash (`–`) is retained exclusively as the bullet list character, rendered in Signal Red (Mid Grey in the Ultraminimalist variant). It is a typographic marker, not a punctuation device, and this exception does not apply to running text.
+**En-dash exception:** the en dash (`–`) is permitted (1) as the bullet list character, rendered in Signal Red (Mid Grey in the Ultraminimalist variant), (2) in numeric, date, and page ranges (`1.2–3.4`, `2015–2026`, `467–473`), and (3) in eponymous compound names (`Aalen–Johansen`, `Kaplan–Meier`, `Hartung–Knapp`, `Phipson–Smyth`).
 
 **Publication variant punctuation & italics:** standard academic typography (italics for journal/book titles and taxonomic names, standard round bullets `•`, and standard manuscript punctuation) is permitted in the Publication variant.
 
@@ -548,7 +543,7 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 **Headers and footnotes:**
 - Keep header bar labels and footer text factual and informational: organisation name, document type, date, version, audience
 - No grandiose claims, taglines, or hyperbolic language in any header or footer element
-- Footnotes state the source, date, and population of a claim; they do not editoralise or amplify it
+- Footnotes state the source, date, and population of a claim; they do not editorialise or amplify it
 - Avoid superlatives ("groundbreaking", "unprecedented", "transformative") in any structural label
 
 **Writing style:**
@@ -563,25 +558,26 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 
 **Pre-delivery visual QA (slides and formatted outputs):**
 - Never claim visual quality passed unless rendered pages or slides were actually inspected; if no visual inspection ran, state that explicitly.
-- Log review findings only as concrete defects (text overlap, clipped portraits, illegible labels, text inside images, header overflow); avoid empty adjectives ("clean", "modern", "elegant").
-- When build scripts are used, lint mechanically for banned punctuation (em-dashes) and superlatives rather than relying on manual rereading alone.
+- Log review findings only as concrete defects (text overlap, clipped portraits, illegible labels, <300 DPI raster in DOCX/PPTX, text inside ad-hoc pasted screenshots/diagrams, header overflow); avoid empty adjectives ("clean", "modern", "elegant"). Do **not** flag axis labels, annotations, or risk tables inside exempted pipeline-generated analytical figures or archival primary documents as "text inside images".
+- When build scripts are used, lint mechanically for banned punctuation (em-dashes) and superlatives in newly drafted body prose only; exclude verbatim quotes, bibliography/reference entries, URLs, and code blocks.
 
 **Numbers:**
-- Spell out one through nine; use numerals for 10 and above
-- Comma as thousands separator: 1,000 / 10,500
-- Decimal point (not comma) for decimals: 3.5
+- Spell out one through nine in running prose; use numerals for 10 and above
+- **Scientific / quantitative exceptions (always use numerals):** values paired with units (`5 mg/kg`, `7-year`), statistical symbols (`k = 3`, `n = 4`, `p < 0.05`), table/figure/section callouts (`Figure 1`, `Table 2`), and mixed-magnitude comparisons in the same clause (`3 of 42 sites`)
+- English documents: comma as thousands separator (`1,000` / `10,500`) and decimal point (`3.5`). Brazilian Portuguese (`pt-BR`) documents: follow ABNT/UFRGS/SUS locale conventions (decimal comma `3,5`, period or thin-space thousands separator `1.000`)
 - Percentages: always use % symbol, no space: 34%
 
 ---
 
 ## File Naming Convention
 
-**Pattern:** `[Organisation]_[Project-or-Topic]_[DocumentType]_[Version].[ext]`
+**Pattern:** `[Organisation]_[Project-or-Topic]_[DocumentType]_[Version].[ext]` (omit `[Organisation]_` when no institutional affiliation applies)
 
 **Examples:**
 - `MSF_LAPrep_PresentationGuidelines_v1.pdf`
 - `MSF_AnnualReport_ExecutiveSummary_v2.docx`
 - `UFRGS_Simulacao_CapituloTemplate_v1.docx`
+- `Global_HIV_Histo_SystematicReview_Draft_v1.md`
 
 **Rules:**
 - No spaces; underscores only
