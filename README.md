@@ -1,6 +1,6 @@
 # AI Skills
 
-A personal library of **28 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
+A personal library of **29 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
 
 Each skill lives in its own directory with a `SKILL.md` specification (YAML frontmatter + instructions) and, where applicable, bundled `scripts/` and `references/`.
 
@@ -54,6 +54,7 @@ ai-skills/
 | [`preflight`](preflight/SKILL.md) | Four-gate pre-execution check (**Safe / Clear / Workable / High Value**) for high-stakes or hard-to-reverse actions. | — |
 | [`stress-test`](stress-test/SKILL.md) | Adversarial post-execution quality verification for completed drafts, analyses, code, or agent outputs across six targeted attack profiles. | — |
 | [`loop-engineering`](loop-engineering/SKILL.md) | Self-applied heuristics for long agent runs (10+ tool calls): exit contracts, stall detection, and structured failure recovery. | — |
+| [`handoff`](handoff/SKILL.md) | Produce a concise, cold-start-ready session handoff brief (asks, verified vs. unverified findings, executed vs. deferred actions, dead ends, artifacts, and resume prompt). | — |
 | [`skill-creator`](skill-creator/SKILL.md) | Author, evaluate, benchmark, and optimize skills and their triggering descriptions. | — |
 | [`consolidate-memory`](consolidate-memory/SKILL.md) | Reflective pass over agent memory files to merge duplicates, fix stale facts, and prune the index. | — |
 | [`setup-cowork`](setup-cowork/SKILL.md) | Guided Cowork onboarding workflow (role, plugins, connectors, first skill). | — |
