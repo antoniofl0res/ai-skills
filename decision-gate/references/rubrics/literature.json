@@ -1,0 +1,52 @@
+{
+  "description": "Title/abstract literature screening rubric (PICO + study design + relevance score).",
+  "format_fields": [
+    "title",
+    "year",
+    "publication_year",
+    "journal",
+    "venue",
+    "abstract",
+    "tldr"
+  ],
+  "questions": {
+    "matches_topic": {
+      "type": "noul",
+      "instructions": "Does this paper directly address the target research topic and population?"
+    },
+    "study_design": {
+      "type": "choice",
+      "instructions": "What is the primary study or article design?",
+      "criteria": {
+        "cohort_or_observational": "Prospective or retrospective cohort, cross-sectional, case-control, or programmatic study.",
+        "rct_or_trial": "Randomized controlled trial or interventional clinical trial.",
+        "review_or_meta": "Systematic review, scoping review, narrative review, or meta-analysis.",
+        "guideline_or_commentary": "Clinical guideline, policy brief, editorial, or commentary.",
+        "other": "Protocol, case report, basic science, or unclear from title/abstract."
+      }
+    },
+    "relevance": {
+      "type": "score",
+      "instructions": "Rate overall relevance to the target research topic.",
+      "criteria": [
+        "Irrelevant: unrelated topic or population.",
+        "Tangential: mentions related concepts broadly without addressing the core question.",
+        "Relevant: addresses key aspects of the population, intervention/exposure, or outcome.",
+        "Core match: directly investigates the target research question and outcomes."
+      ]
+    }
+  },
+  "routing": {
+    "include_prob": 0.85,
+    "exclude_prob": 0.15,
+    "min_confidence": 0.70,
+    "score_key": "relevance",
+    "include_score": 2.2,
+    "exclude_score": 1.5,
+    "labels": {
+      "accept": "AUTO-INCLUDE",
+      "review": "HUMAN-REVIEW",
+      "reject": "AUTO-EXCLUDE"
+    }
+  }
+}

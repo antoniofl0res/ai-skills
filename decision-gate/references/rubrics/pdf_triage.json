@@ -1,0 +1,44 @@
+{
+  "description": "Multimodal PDF folder triage rubric protecting the user's own working documents.",
+  "questions": {
+    "is_own_working_doc": {
+      "type": "noul",
+      "instructions": "Is this an internal working document, protocol, proposal, CRF, draft report, or operational note authored by the user or their team (rather than a published book, journal article, or external guideline)?"
+    },
+    "doc_type": {
+      "type": "choice",
+      "instructions": "What type of document is this?",
+      "criteria": {
+        "book": "Published textbook, monograph, or full-length book.",
+        "guideline_or_policy": "Clinical guideline, WHO/agency technical report, SOP, or policy framework.",
+        "journal_article": "Peer-reviewed journal article, preprint, or academic paper.",
+        "slides_or_brief": "Presentation slide deck, short brief, handout, or summary.",
+        "working_doc": "Internal protocol, proposal, CRF, draft report, template, or operational note.",
+        "other": "Form, invoice, scan, flyer, or document that does not fit other categories."
+      }
+    },
+    "substantive_value": {
+      "type": "score",
+      "instructions": "Rate the substantive reference value of this document for a personal technical library.",
+      "criteria": [
+        "Ephemeral / noise: receipt, flyer, blank form, or throwaway note.",
+        "Reference snippet: short memo, brief notice, or narrow single-purpose item.",
+        "Useful guide / article: substantive technical guide, policy document, or journal article.",
+        "Core reference: comprehensive textbook, foundational guideline, or landmark document."
+      ]
+    }
+  },
+  "routing": {
+    "accept_noul_keys": [],
+    "reject_noul_keys": [],
+    "score_key": "substantive_value",
+    "include_score": 2.2,
+    "exclude_score": 1.0,
+    "min_confidence": 0.70,
+    "labels": {
+      "accept": "KEEP-CORE",
+      "review": "HUMAN-REVIEW",
+      "reject": "LOW-PRIORITY"
+    }
+  }
+}

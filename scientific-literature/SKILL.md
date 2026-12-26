@@ -74,6 +74,26 @@ Route queries intelligently, parallelize across databases, deduplicate literatur
 | `trial-id <nct_id>` | ClinicalTrials.gov v2 | Full protocol record including primary and secondary outcome measures |
 | `isrctn "<query>"` | ISRCTN Registry | UK, European, and LMIC/global-health clinical trials not registered on ClinicalTrials.gov |
 
+### Batch screening (`scripts/lit_screen.py`)
+
+When a search or systematic/scoping review returns **>10 deduplicated papers**, screen them in parallel with `scripts/lit_screen.py` (zero-dependency REST client for **`gemini-decision-2`**, 0 output tokens, `GEMINI_API_KEY`):
+
+```bash
+# Quick screening with auto-generated PICO + study_design + relevance (0–3) rubric
+python scripts/lit_screen.py -i results.json \
+  --topic "post-discharge mortality in advanced HIV disease" \
+  --criterion "is_ahd=Does this study include people with advanced HIV disease (CD4 <200 or WHO stage 3/4)?" \
+  --criterion "is_ssa=Is this study conducted in sub-Saharan Africa?" \
+  --out-csv screened.csv --out-json screened.json --summary
+
+# Or pass a custom Decisions API questions JSON file
+python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv screened.csv --summary
+```
+
+- Routes every paper into **`AUTO-INCLUDE`**, **`HUMAN-REVIEW`**, or **`AUTO-EXCLUDE`** using configurable probability/confidence/score thresholds (`--include-prob`, `--exclude-prob`, `--min-confidence`, `--include-score`, `--exclude-score`).
+- Transport, retries, and routing delegate to the shared **`decision-gate`** CLI (`C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py`). For Stage 2 full-text PDF eligibility screening, run `decide.py files <pdf_dir> --resolution medium --questions stage2_rubric.json`.
+- **2-stage abstract enrichment:** If `summary.human_review_missing_abstract > 0`, fetch missing abstracts via `lit_search.py pubmed-meta` / `doi` **only** for those `HUMAN-REVIEW` items and re-screen.
+
 **When to prefer PubMed over Europe PMC:**
 
 - User supplies a PMID directly.

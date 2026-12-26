@@ -137,6 +137,18 @@ these alongside the calendar items in Coming Up.
 
 ## Step 3 â€” Triage emails
 
+### Batch pre-triage with `decision-gate` (>10 Inbox emails)
+
+When `InboxCount > 10` and `GEMINI_API_KEY` is set, save Step 2's JSON digest to `$dir\_digest_raw.json` and run:
+
+```powershell
+python "C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py" batch -i "$dir\_digest_raw.json" --preset emails --out-json "$dir\_triage.json" --summary
+```
+
+- `Sent Items` bypass automatically as `SENT-KEEP` (0 tokens).
+- `FYI-OR-NOISE` drops to Tier 3 background; `URGENT-ACTION`, `ACTION`, and `HUMAN-CHECK` advance to Tier 1/2 narrative synthesis and Step 3.5 ledger reconciliation.
+- When `InboxCount <= 10` or `GEMINI_API_KEY` is unset, use the deterministic tier rules below as the fallback (and always keep them as guardrails for response-time flags and MSF country inference).
+
 Classify every email into tiers **before writing anything**:
 
 ### Tier 1 â€” Always include

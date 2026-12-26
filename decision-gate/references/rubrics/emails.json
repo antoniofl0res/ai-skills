@@ -1,0 +1,79 @@
+{
+  "description": "Outlook inbox triage rubric aligned with Get-EmailDigest.ps1 JSON output (Emails array).",
+  "records_key": "Emails",
+  "format_fields": [
+    "Folder",
+    "From",
+    "FromEmail",
+    "To",
+    "CC",
+    "ToCount",
+    "CCCount",
+    "Date",
+    "Subject",
+    "Importance",
+    "HasAttachments",
+    "Body"
+  ],
+  "bypass_if": {
+    "field": "Folder",
+    "equals": "Sent Items",
+    "route": "SENT-KEEP"
+  },
+  "questions": {
+    "needs_action": {
+      "type": "noul",
+      "instructions": "Does this email require a reply, decision, approval, review, or concrete action from the recipient?"
+    },
+    "is_time_sensitive": {
+      "type": "noul",
+      "instructions": "Does this email contain a deadline or require attention within the next 24 to 48 hours?"
+    },
+    "bucket": {
+      "type": "choice",
+      "instructions": "Which inbox triage category best fits this email?",
+      "criteria": {
+        "clinical_or_research": "Medical, epidemiological, clinical study, HIV/AHD, data analysis, or scientific manuscript work.",
+        "operations_or_admin": "HR, travel, finance, procurement, logistics, IT, or organizational admin.",
+        "meeting_or_scheduling": "Calendar invites, meeting agendas, minutes, or scheduling coordination.",
+        "fyi_or_newsletter": "General updates, CC-only status threads, announcements, or newsletters requiring no action.",
+        "automated_noise": "Automated system alerts, notifications, receipts, or mailing-list noise."
+      }
+    },
+    "priority": {
+      "type": "score",
+      "instructions": "Rate the inbox triage priority for this email.",
+      "criteria": [
+        "Noise / auto-archive: automated alert or irrelevant mass mail.",
+        "Low / FYI: informational only, read when convenient.",
+        "Normal action: requires a reply or task within a few days.",
+        "Urgent / blocking: time-sensitive decision, deadline, or blocking colleagues."
+      ]
+    }
+  },
+  "routing": {
+    "accept_noul_keys": [
+      "needs_action"
+    ],
+    "reject_noul_keys": [
+      "needs_action"
+    ],
+    "include_prob": 0.75,
+    "exclude_prob": 0.20,
+    "min_confidence": 0.70,
+    "score_key": "priority",
+    "include_score": 1.7,
+    "exclude_score": 1.3,
+    "urgent_rule": {
+      "noul_key": "is_time_sensitive",
+      "noul_min": 0.70,
+      "score_min": 2.3,
+      "label": "URGENT-ACTION"
+    },
+    "labels": {
+      "accept": "ACTION",
+      "review": "HUMAN-CHECK",
+      "reject": "FYI-OR-NOISE"
+    }
+  }
+}

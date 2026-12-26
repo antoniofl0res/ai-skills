@@ -1,6 +1,6 @@
 # AI Skills
 
-A personal library of **29 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
+A personal library of **31 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
 
 Each skill lives in its own directory with a `SKILL.md` specification (YAML frontmatter + instructions) and, where applicable, bundled `scripts/` and `references/`.
 
@@ -28,7 +28,7 @@ ai-skills/
 | Skill | Description | Bundled Assets |
 | :--- | :--- | :--- |
 | [`prisma-systematic-review`](prisma-systematic-review/SKILL.md) | PRISMA 2020-aligned systematic, DTA, qualitative (QES), scoping, rapid, and narrative review pipeline with deterministic SVG flow diagrams. | `scripts/prisma_flow.py`, `references/protocol-template.md`, `references/extraction-form.md`, `references/rob-tools.md`, `references/prisma-flow-template.md` |
-| [`scientific-literature`](scientific-literature/SKILL.md) | Multi-database literature search orchestration via the `scientific-databases` MCP server (PubMed, Crossref, Europe PMC, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, SciELO Preprints). | — |
+| [`scientific-literature`](scientific-literature/SKILL.md) | Multi-database literature search orchestration via the `scientific-databases` MCP server (PubMed, Crossref, Europe PMC, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, SciELO Preprints). | `scripts/lit_search.py`, `scripts/lit_screen.py` |
 | [`pubmed-websearch-retrieval`](pubmed-websearch-retrieval/SKILL.md) | Date-verified biomedical and clinical literature retrieval combining PubMed MCP, Zotero, and WebSearch. | — |
 | [`zotero-search`](zotero-search/SKILL.md) | Search a personal Zotero library via Zotero MCP with Vancouver-style citation formatting and PubMed fallback. | — |
 | [`who-data-query`](who-data-query/SKILL.md) | Query public WHO APIs (GHO OData v4, xMart4, Global TB Extranet CSVs, WHDH feeds) for epidemiological and health-system data. | `scripts/who_query.py`, `references/who_apis_catalog.md` |
@@ -51,9 +51,11 @@ ai-skills/
 | Skill | Description | Bundled Assets |
 | :--- | :--- | :--- |
 | [`engine`](engine/SKILL.md) | Route work across execution engines — Claude, Antigravity (Gemini), GLM-5.2 (Z.ai), DeepSeek, and Hermes Agent. | — |
+| [`decision-gate`](decision-gate/SKILL.md) | Batch-screen, classify, or triage >10 items (papers, emails, PDFs, images, CSV/JSON rows) using `gemini-decision-2` calibrated probabilities (0 output tokens) and 3-way routing. | `scripts/decide.py`, `references/rubrics/emails.json`, `references/rubrics/literature.json`, `references/rubrics/pdf_triage.json` |
 | [`preflight`](preflight/SKILL.md) | Four-gate pre-execution check (**Safe / Clear / Workable / High Value**) for high-stakes or hard-to-reverse actions. | — |
 | [`stress-test`](stress-test/SKILL.md) | Adversarial post-execution quality verification for completed drafts, analyses, code, or agent outputs across six targeted attack profiles. | — |
 | [`loop-engineering`](loop-engineering/SKILL.md) | Self-applied heuristics for long agent runs (10+ tool calls): exit contracts, stall detection, and structured failure recovery. | — |
+| [`graph-mapping`](graph-mapping/SKILL.md) | Decompose complex multi-step, branching, or parallel workflows into explicit directed graphs (DAGs) with typed nodes, routing predicates, and verified edge contracts. | — |
 | [`handoff`](handoff/SKILL.md) | Produce a concise, cold-start-ready session handoff brief (asks, verified vs. unverified findings, executed vs. deferred actions, dead ends, artifacts, and resume prompt). | — |
 | [`skill-creator`](skill-creator/SKILL.md) | Author, evaluate, benchmark, and optimize skills and their triggering descriptions. | — |
 | [`consolidate-memory`](consolidate-memory/SKILL.md) | Reflective pass over agent memory files to merge duplicates, fix stale facts, and prune the index. | — |
