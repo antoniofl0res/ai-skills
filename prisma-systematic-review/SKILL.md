@@ -1,7 +1,18 @@
 ---
 name: prisma-systematic-review
-description: >
-  Execute a PRISMA 2020-aligned systematic, diagnostic accuracy (DTA), qualitative (QES), scoping (PRISMA-ScR), rapid, or narrative review workflow, supporting both single-pass and staged multi-pass (Pass 1 preliminary -> Pass 2 completion) runs. ALWAYS use this skill when the user asks to "do a systematic review", "conduct a literature review", "run a scoping review", "qualitative evidence synthesis", "thematic synthesis", "map the evidence", "synthesise the literature", "screen papers", "assess risk of bias", "QUADAS-2", "ROBINS-I", "CASP", "produce a PRISMA flow diagram", "rapid review", "narrative review", "quick evidence digest", or "background literature search". Phase 0 routes by review type: systematic/DTA/QES/scoping follow the full pipeline; rapid uses single-screener SWiM synthesis; narrative documents methods per SANRA without faux-systematic PRISMA counts. Defaults to Markdown (.md) for protocols, manuscripts, and audit reports (rendering .docx/.pdf/.pptx only when explicitly requested). Produces validated PRISMA 2020 SVGs via scripts/prisma_flow.py (Phase VI). Integrates with Zotero, scientific-databases MCP, and my-professional-style. Do NOT trigger for casual paper/DOI lookups (use scientific-literature) or "what is new" clinical roundups (use pubmed-websearch-retrieval).
+description: >-
+  PRISMA 2020 systematic, diagnostic accuracy (DTA), qualitative (QES), scoping (PRISMA-ScR),
+  rapid, or narrative review workflow (single-pass or staged Pass 1 preliminary -> Pass 2
+  completion). ALWAYS use when asked to "do a systematic review", "conduct a literature review",
+  "run a scoping review", "qualitative evidence synthesis", "thematic synthesis", "map the
+  evidence", "synthesise the literature", "screen papers", "assess risk of bias", "QUADAS-2",
+  "ROBINS-I", "CASP", "produce a PRISMA flow diagram", "rapid review", "narrative review", "quick
+  evidence digest", or "background literature search". Phase 0 routes by type:
+  systematic/DTA/QES/scoping (full pipeline), rapid (single-screener SWiM), narrative (SANRA
+  methods, no faux-PRISMA counts). Defaults to Markdown (.md); generates PRISMA 2020 SVGs via
+  scripts/prisma_flow.py; integrates Zotero, scientific-databases MCP, and my-professional-style.
+  Do NOT trigger for casual paper/DOI lookups (scientific-literature) or "what is new" clinical
+  roundups (pubmed-websearch-retrieval).
 ---
 
 # PRISMA 2020 Systematic Review Skill

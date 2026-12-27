@@ -1,14 +1,13 @@
 ---
 name: who-data-query
-description: >
-  Query, discover, and extract epidemiological, demographic, health-system, and policy data
-  from public World Health Organization (WHO) APIs: the GHO OData v4 API (`ghoapi.azureedge.net`),
-  WHO xMart4 OData APIs (`xmart-api-public.who.int`: `DATA_` / `data.who.int`, `WIISE` / WUENIC
-  immunization, `FLUMART` / FluNet, `REFMART`, `SCORE`, `MNCAH`, `NUTRITION` NLIS, `NTD`), the
-  WHO Global TB Programme CSV API (`extranet.who.int/tme`), and WHDH COVID-19/vaccination feeds.
-  ALWAYS trigger when the user asks for WHO statistics, GHO indicators, country health metrics,
-  HIV/TB/malaria/NTD/NCD burden, mortality, life expectancy, HALE, DALYs, Global Health Estimates,
-  vaccine coverage, health workforce, or GHED/UHC health financing.
+description: >-
+  Query, discover, and extract epidemiological, demographic, health-system, and policy data from
+  public WHO APIs: GHO OData v4 (`ghoapi.azureedge.net`), WHO xMart4 OData
+  (`xmart-api-public.who.int`: `DATA_`, `WIISE`/WUENIC, `FLUMART`/FluNet, `REFMART`, `SCORE`,
+  `MNCAH`, `NUTRITION` NLIS, `NTD`), Global TB CSVs (`extranet.who.int/tme`), and WHDH
+  COVID-19/vaccination feeds. ALWAYS trigger for WHO statistics, GHO indicators, country health
+  metrics, HIV/TB/malaria/NTD/NCD burden, mortality, life expectancy, HALE, DALYs, Global Health
+  Estimates, vaccine coverage, workforce, or GHED/UHC financing.
 ---
 
 # WHO Data Query Skill

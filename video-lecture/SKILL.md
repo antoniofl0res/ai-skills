@@ -1,15 +1,12 @@
 ---
 name: video-lecture
 description: >-
-  Create narrated, animated 1080p instructional video lectures (.mp4) with
-  synchronized subtitles (.srt) and timestamped instructor scripts (.md) from
-  Markdown, text, PDF, DOCX, or topic outlines. Combines multi-provider TTS
-  synthesis with RMS pause-snapped beat timing, declarative slide layouts plus
-  pluggable Python/Matplotlib animations, mandatory visual QA previews, low-RAM
-  FFmpeg per-scene encoding, loudness normalization, and external stream
-  verification. Trigger whenever the user asks to create a video lecture,
-  instructional video, narrated explainer video, course module video, or
-  animated slide lecture.
+  Create narrated, animated 1080p instructional video lectures (.mp4) with synchronized subtitles
+  (.srt) and timestamped scripts (.md) from Markdown, text, PDF, DOCX, or outlines. Uses
+  multi-provider TTS with RMS pause-snapped timing, declarative slide layouts + Python/Matplotlib
+  animations, mandatory visual QA previews, low-RAM FFmpeg encoding, loudness normalization, and
+  stream verification. Trigger for video lectures, instructional videos, narrated explainers,
+  course module videos, or animated slide lectures.
 ---
 
 # Video Lecture Studio

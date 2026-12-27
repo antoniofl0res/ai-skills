@@ -1,17 +1,15 @@
 ---
 name: scientific-literature
-description: >
-  Orchestrates multi-database scientific literature, grey-literature, and clinical trial search
-  across 14 public APIs via the bundled zero-dependency Python CLI (scripts/lit_search.py) and
-  the local scientific-databases MCP server: PubMed/PMC, Europe PMC, Crossref, OpenAlex, Semantic
-  Scholar, bioRxiv/medRxiv, SciELO Preprints, WHO IRIS, arXiv, DOAJ, HAL Open Archive, Zenodo,
-  ClinicalTrials.gov v2, and ISRCTN. Use this skill whenever the user wants to find papers, search
-  for research, look up a DOI, PMID, or NCT trial ID, check citations, map a research topic, get an
-  author's publication profile, find WHO guidelines or grey literature, search clinical trial
-  registries, do a systematic or scoping review, retrieve full text of an open-access article, or
-  surface recent preprints. Trigger even when the request is casual ("find me some papers on X",
-  "who cites this paper?", "any ongoing trials for Y?", "any WHO guidelines on Z?") — do not wait
-  for the user to say "systematic review" or name a specific database.
+description: >-
+  Orchestrates multi-database scientific, grey-literature, and clinical trial search across 14
+  public APIs via scripts/lit_search.py and scientific-databases MCP: PubMed/PMC, Europe PMC,
+  Crossref, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, SciELO Preprints, WHO IRIS, arXiv, DOAJ,
+  HAL, Zenodo, ClinicalTrials.gov v2, and ISRCTN. Use whenever the user wants to find papers,
+  search research, look up a DOI, PMID, or NCT trial ID, check citations, map a research topic,
+  get an author profile, find WHO guidelines/grey literature, search trial registries, retrieve OA
+  full text, or surface recent preprints — even casually ("find me some papers on X", "who cites
+  this paper?", "any ongoing trials for Y?", "any WHO guidelines on Z?"). Do NOT wait for
+  "systematic review" or a database name.
 ---
 
 # Scientific Literature Search

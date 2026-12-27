@@ -1,6 +1,15 @@
 ---
 name: my-professional-style
-description: 'Apply the user''s professional style guide when creating or formatting any document, presentation, or file. ALWAYS use when creating reports, briefs, one-pagers, slide decks, meeting materials, or formal .docx/.pdf/.pptx outputs (even if "style guide" isn''t mentioned), or when asked to "make it look professional", "follow my style", "apply my branding", or "format this properly". Minimalist, credibility-first, monochromatic red, Helvetica Neue, white-background system with four registers: Full (default); Minimal ("minimal", "lighter", "airy") for text-led reading docs and long-form analytical reports; Ultraminimalist ("ultraminimalist", "no colour", "black and grey only") for strictly monochrome output; and Publication ("manuscript", "submission", "preprint", "publication variant") for peer-reviewed journal submissions. Never use Minimal, Ultraminimalist, or Publication for branded external output, live decks, or urgency-coded docs.'
+description: >-
+  Apply the user's professional style guide when creating or formatting documents, presentations,
+  or files. ALWAYS use for reports, briefs, one-pagers, slide decks, meeting materials, or formal
+  .docx/.pdf/.pptx outputs (even if "style guide" isn't mentioned), or when asked to "make it look
+  professional", "follow my style", "apply my branding", or "format this properly". Minimalist,
+  credibility-first, monochromatic red, Helvetica Neue, white-background system; 4 registers: Full
+  (default), Minimal ("minimal", "lighter", "airy", long-form reading/analytical reports),
+  Ultraminimalist ("no colour", "black and grey only"), Publication ("manuscript", "submission",
+  "preprint", "publication variant"). Never use non-Full for branded external output, live decks,
+  or urgency-coded docs.
 ---
 # Professional Style Guide
 

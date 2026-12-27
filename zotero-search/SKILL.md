@@ -1,16 +1,11 @@
 ---
 name: zotero-search
-description: >
-  Search the user's Zotero library for academic literature using the Zotero
-  MCP connector. ALWAYS use this skill when the user mentions a research topic,
-  asks for citations or references, wants to find papers, or says anything like
-  "search Zotero", "do I have papers on", "find me literature on", "what do I
-  have on", or "look in my library". Trigger even when the user only implies
-  they need academic sources — e.g. "I'm writing a review on X", "I need to
-  cite something about Y", or "what does the literature say about Z". Returns
-  full metadata, abstracts, DOIs, journal details, and tags directly from
-  Zotero. If no local match is found, offers to fall back to PubMed.
-  Citation style: Vancouver.
+description: >-
+  Search the user's Zotero library via Zotero MCP (full metadata, abstracts, DOIs, journal
+  details, tags; Vancouver citations; PubMed fallback if no match). ALWAYS trigger when mentioning
+  a research topic, asking for citations/references, or saying "search Zotero", "do I have papers
+  on", "find me literature on", "what do I have on", or "look in my library" — even implicitly
+  ("I'm writing a review on X", "I need to cite Y", "what does the literature say about Z").
 ---
 
 # Zotero Literature Search Skill

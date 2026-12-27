@@ -1,6 +1,15 @@
 ---
 name: handoff
-description: Produce a concise, cold-start-ready session handoff brief summarizing asks, verified findings, actions executed vs. not executed, ruled-out paths, artifacts, and prioritized pending points / next steps. By default, writes a dated Markdown handoff report to the active workspace/project folder (falling back to `OneDrive - MSF\Documents\Claude\handoffs\`) unless the user asks for chat-only or another location. Use whenever the user types "/handoff" or asks to hand off, wrap up, pause, summarize a session for later, prepare a resume prompt, or transfer work to a new chat, agent, or collaborator. Also trigger automatically when loop-engineering exits on a boundary/stall or a multi-step session ends with unresolved pending items or blocked actions. Do NOT trigger for short single-turn Q&A with nothing to resume, document/paper synthesis (evidence-distiller), pre-action risk gating (preflight), mid-run stall recovery (loop-engineering), or post-execution defect auditing (stress-test).
+description: >-
+  Produce a concise, cold-start-ready session handoff brief (asks, verified findings, actions
+  executed vs. not executed, ruled-out paths, artifacts, prioritized pending points/next steps),
+  saved by default as dated Markdown in the active workspace (fallback: `OneDrive -
+  MSF\Documents\Claude\handoffs\`) unless chat-only is requested. Use on "/handoff" or requests to
+  hand off, wrap up, pause, summarize a session for later, prepare a resume prompt, or transfer
+  work to a new chat/agent/collaborator. Also auto-trigger when loop-engineering exits on a stall
+  or a multi-step session ends with unresolved items/blocked actions. Do NOT trigger for short
+  Q&A, paper synthesis (evidence-distiller), risk gating (preflight), stall recovery
+  (loop-engineering), or defect auditing (stress-test).
 ---
 # Handoff
 

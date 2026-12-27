@@ -1,6 +1,12 @@
 ---
 name: tiktok-analytics
-description: End-to-end analysis of any public TikTok account: extract the complete video inventory with engagement metrics via browser capture of TikTok's own signed API, compute engagement rates, view velocities, duration/format and content-pillar performance, benchmark against platform averages, and produce a report separating factual findings from labeled predictions. Use whenever the user mentions TikTok analytics, auditing or analyzing a TikTok profile, account or creator, TikTok views/likes/followers/engagement performance, why videos underperform, what to post more of, growth predictions, or TikTok content strategy — even if they only paste a @handle or profile URL.
+description: >-
+  End-to-end analysis of any public TikTok account via browser capture of TikTok's signed API:
+  full video inventory, engagement rates, view velocities, duration/format and content-pillar
+  performance, platform benchmarks, and a report separating factual findings from labeled
+  predictions. Trigger on TikTok analytics, auditing/analyzing a profile/creator,
+  views/likes/followers/engagement, why videos underperform, growth predictions, or content
+  strategy — even a bare @handle or profile URL.
 ---
 
 # TikTok Analytics

@@ -1,17 +1,13 @@
 ---
 name: pubmed-websearch-retrieval
-description: >
-  Use this skill to find, curate, or summarise recent peer-reviewed biomedical
-  or clinical research. Trigger whenever the user mentions a medical or health
-  topic alongside words like "recent", "latest", "last N days/weeks/months",
-  "search PubMed", "literature digest", "evidence roundup", "what's new in",
-  or asks for references on any clinical question. Also trigger for HIV, cancer,
-  drug efficacy, clinical trial results, prevention research, and global health
-  topics — even if the user doesn't say "PubMed" explicitly. Combines the
-  PubMed MCP connector (date-verified structured records), Zotero (user's own
-  curated library), WebSearch (high-impact journals with indexing lag), and
-  optionally preprints (medRxiv/bioRxiv). Never rely on WebSearch alone for
-  date-sensitive retrieval — always anchor with PubMed.
+description: >-
+  Find, curate, or summarise recent peer-reviewed biomedical or clinical research. Trigger when a
+  medical/health topic appears with "recent", "latest", "last N days/weeks/months", "search
+  PubMed", "literature digest", "evidence roundup", "what's new in", or clinical reference
+  requests — and for HIV, cancer, drug efficacy, clinical trial results, prevention research, and
+  global health topics even without saying "PubMed". Combines PubMed MCP (date-verified records),
+  Zotero (user's library), WebSearch (lagging high-impact journals), and optional preprints
+  (medRxiv/bioRxiv); always anchor date-sensitive retrieval with PubMed.
 ---
 
 # Biomedical Literature Retrieval: PubMed + Zotero + WebSearch Protocol

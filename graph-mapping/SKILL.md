@@ -1,6 +1,12 @@
 ---
 name: graph-mapping
-description: 'Decompose complex multi-step, branching, or parallel workflows into explicit directed graphs (DAGs) with typed nodes, conditional routing predicates, parallel fan-outs, and verified artifact edge contracts. Use whenever the user asks to map a workflow as a graph, design an agentic pipeline or DAG, turn a protocol into executable stages, convert a linear process into nodes and edges, or run a staged workflow with strict handoff verification. Do NOT use for unstructured iterative loops without a known topology (use loop-engineering), pre-action safety gating alone (use preflight), post-execution defect auditing (use stress-test), or session-to-session wrap-up briefs (use handoff).'
+description: >-
+  Decompose complex multi-step, branching, or parallel workflows into explicit typed DAGs with
+  conditional routing predicates, parallel fan-outs, and verified artifact edge contracts. Use to
+  map a workflow as a graph, design an agentic pipeline/DAG, turn a protocol into executable
+  stages, or run a staged workflow with strict handoff verification. Do NOT use for unstructured
+  loops (loop-engineering), pre-action gating alone (preflight), defect audits (stress-test), or
+  wrap-up briefs (handoff).
 ---
 # Graph Mapping
 

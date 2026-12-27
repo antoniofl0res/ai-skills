@@ -1,14 +1,11 @@
 ---
 name: preflight
 description: >-
-  Gate-check any task through a four-dimension framework (Clear / High Value / Workable / Safe)
-  before proceeding. Use this skill: (1) whenever the user types "/preflight" or asks to evaluate
-  a task through the framework; (2) automatically — BEFORE taking any action that is hard to
-  reverse or affects shared systems — including file/directory deletion, git push or force-push,
-  sending emails or messages, modifying CI/CD or infrastructure, dropping database tables,
-  overwriting uncommitted changes, or posting to external services. In auto-trigger mode, run the
-  check silently in your head and only surface it when a gate fails; if all gates pass, proceed
-  without mentioning it.
+  Gate-check any task across four dimensions (Clear / High Value / Workable / Safe) before
+  proceeding. Use: (1) on "/preflight" or explicit task evaluation; (2) automatically and silently
+  BEFORE hard-to-reverse or shared-system actions — file/directory deletion, git push/force-push,
+  sending emails/messages, CI/CD or infra edits, DB drops, overwriting uncommitted changes, or
+  posting to external services. Surface only when a gate fails; otherwise proceed silently.
 ---
 
 # Preflight gate-check

@@ -1,10 +1,10 @@
 ---
 name: python-web-scraping
 description: >-
-  Pre-flight gates and routing rules for web scraping with Python. Use whenever the user asks to
-  scrape, crawl, extract, or monitor data from a website or saved HTML — even casually ("pull the
-  prices from this page", "get all the listings into a CSV"). Enforces robots.txt compliance,
-  polite fetch discipline, and the static-HTML vs JSON-API vs JavaScript-rendering routing decision.
+  Pre-flight gates and routing rules for Python web scraping, crawling, extraction, or monitoring
+  of websites/saved HTML — even casually ("pull the prices from this page", "get all the listings
+  into a CSV"). Enforces robots.txt, polite fetch discipline, and static-HTML vs. JSON-API vs.
+  JS-rendering routing.
 ---
 
 # Python web scraping — gates and routing

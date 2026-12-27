@@ -1,6 +1,14 @@
 ---
 name: stress-test
-description: 'Adversarial post-execution quality verification for completed drafts, analyses, code, or agent outputs. Use this skill: (1) manually whenever the user types "/stress-test" or asks to stress-test, red-team, audit, or verify an existing output, draft, analysis, script, or agent result; (2) automatically and silently before delivering high-stakes outputs (multi-source syntheses, manuscripts, policy briefs, non-trivial executable code or statistical simulations, causal/statistical designs, instructional assessments, or synthesized subagent deliverables). Do not use for pre-action risk gating (preflight), mid-run stall recovery (loop-engineering), single-fact or identifier lookups (scientific-literature, deep-websearch), formal review RoB tools (prisma-systematic-review), or routine copy-editing.'
+description: >-
+  Adversarial post-execution quality verification for completed drafts, analyses, code, or agent
+  outputs. Use: (1) manually on "/stress-test" or requests to stress-test, red-team, audit, or
+  verify an existing output, draft, analysis, or script; (2) automatically and silently before
+  delivering high-stakes outputs (multi-source syntheses, manuscripts, policy briefs, non-trivial
+  code/simulations, causal/statistical designs, instructional assessments, or subagent
+  deliverables). Do NOT use for preflight gating, loop-engineering stall recovery, single-fact
+  lookups (scientific-literature, deep-websearch), formal review RoB (prisma-systematic-review),
+  or routine copy-editing.
 ---
 # Stress-Test
 

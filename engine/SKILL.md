@@ -1,6 +1,16 @@
 ---
 name: engine
-description: "Route work between execution engines — Claude and Antigravity (Gemini) as primary drivers, GLM-5.2 via Z.ai, DeepSeek, and Hermes Agent — and invoke each correctly. ALWAYS trigger when the user says /engine, \"delegate to GLM\", \"hand off to glm\", \"run this on glm\", \"use deepseek\", \"send to deepseek\", \"deepseek review\", \"cross-check\", \"multi-model\", \"which engine/model should run this\", \"switch engine\", \"hand off to Antigravity\", \"delegate to Antigravity\", \"use hermes\", \"delegate to hermes\", or asks to run a task on another model/agent. Covers: in-session hand-off (MCP tools call_antigravity/call_claude, hermes_run, shelling out to C:\\dev\\code-agent\\agent.py for GLM or DeepSeek, or using Antigravity native subagents), and the pre-session toggle (launching Antigravity vs Claude Code). Gate state-changing or irreversible actions through /preflight first. DeepSeek runs through agent.py --provider deepseek (direct API, SSE-streaming agentic tool loop, max_tokens=32000 default) — default model deepseek-flash (DeepSeek-V4.1-Flash), use --model deepseek-v4-pro for search-heavy or safety-critical work."
+description: >-
+  Route work between execution engines — Claude and Antigravity (Gemini) as primary drivers,
+  GLM-5.2 via Z.ai, DeepSeek, and Hermes Agent — and invoke each correctly. ALWAYS trigger on
+  /engine, "delegate to GLM", "hand off to glm", "run this on glm", "use deepseek", "send to
+  deepseek", "deepseek review", "cross-check", "multi-model", "which engine/model should run
+  this", "switch engine", "hand off to Antigravity", "delegate to Antigravity", "use hermes",
+  "delegate to hermes", or running a task on another model/agent. Covers in-session hand-off
+  (call_antigravity/call_claude, hermes_run, C:\dev\code-agent\agent.py for GLM/DeepSeek,
+  Antigravity native subagents) and pre-session toggles (Antigravity vs Claude Code). Gate
+  irreversible actions via /preflight first. DeepSeek uses agent.py --provider deepseek
+  (deepseek-flash default; --model deepseek-v4-pro for search-heavy or safety-critical work).
 ---
 
 # Engine Router

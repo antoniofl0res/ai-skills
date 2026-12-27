@@ -1,6 +1,15 @@
 ---
 name: evidence-distiller
-description: Distill pre-selected scientific papers, clinical guidelines, technical chapters, or small clusters of PDFs (typically 1-10 sources) into a single canonical, citation-anchored evidence brief, then fan out cleanly into downstream derivatives (study guides, operational concept notes, M&E briefs, presentation outlines/decks, cross-language clinical briefs, or video lecture storyboards). Trigger whenever the user provides specific papers, PDFs, Drive docs, textbooks, or Notebooks and asks to distill, synthesize, extract key evidence, build a study guide, draft an operational concept note, turn a paper into slides or a lecture brief, or produce multiple outputs from the same source material. Do NOT trigger for formal literature searches or systematic/scoping/rapid reviews (use prisma-systematic-review), quick single-fact PDF lookups, or purely conceptual tutoring without source extraction (use learn).
+description: >-
+  Distill pre-selected scientific papers, clinical guidelines, technical chapters, or small PDF
+  clusters (1-10 sources) into a canonical, citation-anchored evidence brief, then fan out into
+  derivatives (study guides, operational concept notes, M&E briefs, slide outlines/decks,
+  cross-language clinical briefs, video storyboards). Trigger whenever the user provides specific
+  papers, PDFs, Drive docs, textbooks, or Notebooks to distill, synthesize, extract key evidence,
+  build a study guide, draft a concept note, turn a paper into slides/lecture brief, or produce
+  multiple outputs from the same sources. Do NOT trigger for formal literature searches or
+  systematic/scoping/rapid reviews (prisma-systematic-review), single-fact PDF lookups, or pure
+  tutoring (learn).
 ---
 # Evidence Distiller
 

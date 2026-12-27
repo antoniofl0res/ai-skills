@@ -1,15 +1,12 @@
 ---
 name: deep-websearch
-description: >
-  Use this skill for any non-trivial web research — when the answer is not already in
-  context, when the user asks to "look up", "find", "research", "search for", "what's
-  the latest on", "compare", or "fact-check", or when a single WebSearch call would be
-  shallow. Covers any domain: technical, scientific, medical, news, products, people,
-  official/regulatory, historical. Combines query decomposition, multi-angle
-  triangulation, source routing by topic, full-page reading (not just snippets),
-  explicit verification before citing, and a contradiction-handling step. Always ends
-  with a Sources list. Distinct from a single WebSearch call: this is the multi-pass,
-  verify-before-cite protocol to reach high-confidence answers.
+description: >-
+  Use for any non-trivial web research across any domain (technical, scientific, medical, news,
+  products, people, official/regulatory, historical) when the answer isn't in context or a single
+  WebSearch is shallow — when asked to "look up", "find", "research", "search for", "what's the
+  latest on", "compare", or "fact-check". Multi-pass, verify-before-cite protocol: query
+  decomposition, multi-angle triangulation, source routing, full-page reading, contradiction
+  check, and a Sources list.
 ---
 
 # Deep WebSearch: multi-pass, verify-before-cite research protocol

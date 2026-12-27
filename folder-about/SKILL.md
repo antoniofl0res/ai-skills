@@ -1,14 +1,11 @@
 ---
 name: folder-about
-description: >
-  Creates a comprehensive About.txt file that documents a folder — its contents,
-  purpose, and quantitative statistics. Use this skill whenever the user asks to
-  "create an About file", "describe this folder", "document what's in this folder",
-  "summarize the folder", or anything that implies generating a human-readable
-  description of a directory. Also trigger when the user says things like "write
-  an overview of my project folder", "make a README for this folder", or "document
-  this directory". The output is always a plain-text .txt file saved into the
-  target folder itself.
+description: >-
+  Creates a comprehensive plain-text About.txt file saved into the target folder itself,
+  documenting its contents, purpose, and quantitative statistics. Trigger whenever asked to
+  "create an About file", "describe this folder", "document what's in this folder", "summarize the
+  folder", "write an overview of my project folder", "make a README for this folder", or "document
+  this directory".
 ---
 
 # Folder About Skill

@@ -2,14 +2,12 @@
 name: mylearning
 description: >-
   Capture a concept just learned or explored as a bite-sized, interactive, single-file HTML
-  reference page in C:\dev\MyLearning, then register it on the library index. Use this whenever
-  Antonio says "/mylearning", "add this to MyLearning", "make a learning page", "capture this
-  concept", "turn this into a reference", or right after finishing an exploratory or learning
-  session (a debugging deep-dive, a new tool, a paper, a mechanism understood) that is worth
-  preserving for quick future reference. Trigger even when he does not name the folder explicitly:
-  if the session produced a reusable mental model and he signals he wants to keep it, this is the
-  skill. Do not use it for formal deliverables (reports, briefs, slides): those go through the
-  docx/pptx/pdf skills and antonio-style.
+  reference page in C:\dev\MyLearning, then register it on the library index. Trigger on
+  "/mylearning", "add this to MyLearning", "make a learning page", "capture this concept", "turn
+  this into a reference", or after an exploratory/learning session (debugging deep-dive, new tool,
+  paper, mechanism understood) yielding a reusable mental model the user wants to keep — even
+  without naming the folder. Do NOT use for formal deliverables (reports, briefs, slides: use
+  docx/pptx/pdf + my-professional-style).
 ---
 
 # MyLearning page builder
