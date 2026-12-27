@@ -55,7 +55,7 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 |---|---|---|
 | Deep Crimson | `#4A0A18` | Critical alerts; urgent header variant; darkest chart series |
 | Dark Red | `#8B0A1E` | Internal/operational header variant |
-| Signal Red | `#C8102E` | **Brand anchor:** header bars, accent bars, category pills, bullets, chart primary |
+| Signal Red | `#C8102E` | **Brand anchor:** header bars, stub lintels, category pills, bullets, chart primary |
 | Vivid Red | `#D94055` | Hover/active states in interactive contexts only; not for print |
 | Muted Rose | `#C45C6E` | Academic/teaching header variant; desaturated secondary data series |
 | Blush | `#E8929A` | Tertiary chart series; light-fill badge backgrounds |
@@ -75,7 +75,7 @@ differentiated by lightness and saturation. Neutrals are unchanged from the base
 
 ### Colour Rules
 
-- Red fills must not cover more than ~15% of any page or slide (~5% in the Minimal variant). The budget governs header bars, accent bars, pills, and synthesis-bar fills; chart series follow the chart series palette and are not counted against it
+- Red fills must not cover more than ~15% of any page or slide (~5% in the Minimal variant). The budget governs header bars, stub lintels, pills, and synthesis-bar fills; chart series follow the chart series palette and are not counted against it
 - Red must never be used for running body text
 - Palette is closed for house chrome and 1–4 series house charts; do not introduce new colours outside the scientific multi-hue escape hatch
 - All text/background combos must meet WCAG AA contrast (4.5:1 minimum)
@@ -145,7 +145,7 @@ session, workshop, or in-person meeting rather than an emailed or self-read docu
 - Bottom margin: 14 mm (above footer)
 - Header bar height: 18 mm
 - Footer zone height: 10 mm
-- Section card padding: 8 mm internal; 3 mm corner radius
+- Section card padding: 8 mm internal; 0 mm corner radius (square corners)
 - Column gutter (2-col): 8 mm
 - Space between cards: 6 mm
 
@@ -204,10 +204,11 @@ A sidebar rail on the cover or act-divider slides lists every section in a multi
 - This rail can appear on the cover and on each act-divider slide. It does not duplicate or replace the Header Bar Variant colour coding. The header bar remains one variant per document.
 
 ### Section Cards (Documents)
-Rounded rectangle, 3 mm corner radius, Light Grey fill, no stroke.
-- Left accent bar: Signal Red, 3 mm wide, full card height, 1.5 mm radius
-- Internal padding: 8 mm from accent bar edge to text
+Square-corner rectangle (0 mm radius), Light Grey (`#F2F2F2`) borderless fill, no stroke, no vertical left bar.
+- Stub lintel: horizontal short rule in Signal Red, 10 mm wide × 2 pt (~0.7 mm) tall, flush with the left edge of the text block, 3 mm above the heading (no numeric index unless the content is genuinely sequential)
+- Internal padding: 8 mm uniform internal margin (slightly extra bottom breath optional)
 - One card per major content section
+- Cross-format build note: HTML/CSS/WeasyPrint uses a flat `div` (`width: 10mm; height: 2pt;`); PPTX groups a small flat rectangle inside the card frame; DOCX (`python-docx`) uses a shaded table cell with a `10 mm`-wide top sub-cell carrying only a `2 pt` top border (avoid floating shapes that drift across page breaks)
 
 ### Timeline / Roadmap
 
@@ -257,15 +258,18 @@ Rounded rectangle, 1.5 mm corner radius, White fill, 0.7 pt Mid Grey stroke.
 - Right: Slide number; Helvetica 8 pt, Muted Grey `#767676`
 
 ### Callout Boxes (both formats)
-Light Grey background, 3 mm corner radius, 2 mm left accent bar in Signal Red.
+Square-corner rectangle (0 mm radius), borderless Light Grey (`#F2F2F2`) fill, no stroke, no vertical left bar.
+- Stub lintel: horizontal short rule, 10 mm wide × 2 pt (~0.7 mm) tall, flush with the left edge of the text block, 3 mm above the functional tag (`Signal Red` `#C8102E` default)
+- Functional tag: mandatory UPPERCASE label directly below the stub (`FINDING`, `RECOMMENDATION`, `ALERT`, `NOTE`, or `CRITICAL`; 7.5 pt bold matching severity stop); omit tags on non-alert descriptive cards
 - Use sparingly for key takeaways, warnings, or critical data points
-- Font: Helvetica-Bold 9 pt, Dark Grey for label; Regular for body text
-- For critical callouts: use Whisper (`#FDF0F1`) background with Deep Crimson accent bar
+- Font: Helvetica-Bold 9 pt, Dark Grey for heading; Regular Mid Grey for body text
+- For critical callouts: use Whisper (`#FDF0F1`) background with Deep Crimson (`#4A0A18`) stub lintel and tag
+- Never use vertical left accent bars on callouts or cards (hallmark of templated AI output and loses semantic authority)
 - Callout content must be self-contained and intelligible without external chat context. Avoid opaque session references (such as "the file uploaded earlier" or "our previous chat"); cite named studies, cohorts, datasets, and dates explicitly when anchoring a finding.
 
 ### Sandwich Synthesis Bars
 
-A full-width variant of a Callout Box, not a separate component. Reuses Callout Box tag semantics (FINDING, RECOMMENDATION, ALERT, NOTE) and severity colour stops. Geometry: full slide/page width, no side margins, solid fill (not Light Grey with accent bar). White or Pale Red text depending on fill darkness. Placement: above main content as a "key finding" framing, or below as a "so what / call to action" framing, or both bracketing one slide. Solid-fill full-width bar counts toward the existing "red fills must not cover more than ~15% of any page or slide" rule. Use sparingly; prefer Dark Grey or Light Grey fills with Signal Red text/accent for most cases, reserving solid Signal Red or Deep Crimson fills for the rare highest-urgency case.
+A full-width variant of a Callout Box, not a separate component. Reuses Callout Box tag semantics (FINDING, RECOMMENDATION, ALERT, NOTE) and severity colour stops. Geometry: full slide/page width, no side margins, solid fill (not Light Grey with stub lintel). White or Pale Red text depending on fill darkness. Placement: above main content as a "key finding" framing, or below as a "so what / call to action" framing, or both bracketing one slide. Solid-fill full-width bar counts toward the existing "red fills must not cover more than ~15% of any page or slide" rule. Use sparingly; prefer Dark Grey or Light Grey fills with Signal Red text or stub lintel for most cases, reserving solid Signal Red or Deep Crimson fills for the rare highest-urgency case.
 
 ---
 
@@ -375,8 +379,8 @@ All editorial rules (casing, punctuation, em-dash ban, numbers, file naming) app
 | Header (docs) | 18 mm full-bleed variant bar | Text masthead on the 18 mm top margin: organisation Helvetica-Bold 10 pt Dark Grey left, context label 8 pt Mid Grey right; 1 mm Signal Red rule across the full text column 3 mm below the masthead; content begins 6 mm below the rule |
 | Red budget | max ~15% of page/slide | max ~5%: hairlines, bullets, key figures; governs fills only, chart series follow the chart palette |
 | Section headings | UPPERCASE Dark Grey | Unchanged, but preceded by a 0.75 pt Signal Red rule, 4 mm long, 3 mm above the heading |
-| Section cards | Light Grey fill + red accent bar | Removed: plain text with 6 mm extra space above each section |
-| Callouts | Light Grey fill + 2 mm accent bar | Whisper `#FDF0F1` fill, no accent bar, 3 mm radius; UPPERCASE tag 7.5 pt Signal Red (FINDING / RECOMMENDATION / ALERT / NOTE per base severity semantics) |
+| Section cards | Square-corner Light Grey fill + 10 mm × 2 pt Signal Red stub lintel | Removed: plain text with 6 mm extra space above each section |
+| Callouts | Square-corner Light Grey fill + 10 mm × 2 pt stub lintel + UPPERCASE tag | Whisper `#FDF0F1` fill, no stub lintel, 3 mm radius; UPPERCASE tag 7.5 pt Signal Red (FINDING / RECOMMENDATION / ALERT / NOTE per base severity semantics) |
 | Category pills / meta badges | Filled pills + badges | Removed: status becomes a 2 mm dot followed by the UPPERCASE label in Mid Grey 7.5 pt. Dot colours: Deep Crimson = critical, Signal Red = alert, Muted Rose = flagged, Mid Grey = OK/baseline, Dark Grey = closed/inactive; never a Light Grey dot on white |
 | Tables | Signal Red header fill, White text | White header row, Dark Grey Helvetica-Bold 9 pt, single 0.75 pt Signal Red rule below the header row only; data rows alternate White / Whisper `#FDF0F1`; all other borders Rule Grey 0.5 pt |
 | Charts (new house charts only) | Series order: Signal Red, Deep Crimson, Muted Rose, Blush | For newly created house charts only, replace the base series order with Signal Red, Muted Rose, Blush, Rule Grey; do not use Deep Crimson as a chart series here; the 3+ series accessibility rule and scientific escape hatch apply; data labels are Dark Grey 8 pt, never Muted Rose, Blush, or Rule Grey (those stops fail AA contrast as text on white). Do not recolor preserved pipeline figures. |
@@ -494,7 +498,7 @@ contrast, a composite or multiplicative relationship, or a small reference table
 patterns and use the matching native layout instead of bulleting them:
 
 - Parallel categorical content (e.g. four propositions, four pillars) -> a card grid (2x2 or 1x4),
-  Light Grey fill, Signal Red accent per card
+  square-corner Light Grey fill, 10 mm × 2 pt Signal Red stub lintel above each heading (no vertical left bar; no numeric index unless the items are sequential)
 - Before/after or magnitude contrasts (e.g. a metric widening under a stricter assumption) -> 
   paired comparison bars sized to the real values, not decorative
 - Composite or multiplicative relationships (e.g. coverage x reach = impact) -> an equation-style
@@ -567,7 +571,7 @@ Note: UPPERCASE in section and sub-headings applies to the heading label only, n
 
 **Pre-delivery visual QA (slides and formatted outputs):**
 - Never claim visual quality passed unless rendered pages or slides were actually inspected; if no visual inspection ran, state that explicitly.
-- Log review findings only as concrete defects (text overlap, clipped portraits, illegible labels, <300 DPI raster in DOCX/PPTX, text inside ad-hoc pasted screenshots/diagrams, header overflow); avoid empty adjectives ("clean", "modern", "elegant"). Do **not** flag axis labels, annotations, or risk tables inside exempted pipeline-generated analytical figures or archival primary documents as "text inside images".
+- Log review findings only as concrete defects (text overlap, clipped portraits, illegible labels, <300 DPI raster in DOCX/PPTX, text inside ad-hoc pasted screenshots/diagrams, header overflow, decorative vertical left accent bars on cards or callouts); avoid empty adjectives ("clean", "modern", "elegant"). Do **not** flag axis labels, annotations, or risk tables inside exempted pipeline-generated analytical figures or archival primary documents as "text inside images".
 - When build scripts are used, lint mechanically for banned punctuation (em-dashes) and superlatives in newly drafted body prose only; exclude verbatim quotes, bibliography/reference entries, URLs, and code blocks.
 
 **Numbers:**
