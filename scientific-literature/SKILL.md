@@ -48,11 +48,11 @@ Route queries intelligently, parallelize across databases, deduplicate literatur
 | `europe-pmc-fulltext <pmcid>` | Europe PMC | Full-text XML parsed to clean sections for OA articles |
 | `crossref "<query>" [--filter ...] [--sort ...]` | Crossref | DOI lookup, citation counts, publisher/funder metadata, OA links |
 | `doi <doi>` | Crossref / bioRxiv | Full record for a known DOI (auto-routes `10.1101/` to bioRxiv/medRxiv) |
-| `openalex "<query>" [--filter ...] [--sort cited\|pub_date]` | OpenAlex | 250M+ works, concept/topic mapping, language/OA filters, retraction flag (`is_retracted`), reconstructed abstracts |
+| `openalex "<query>" [--filter ...] [--sort ...]` | OpenAlex | 250M+ works, concept/topic mapping, language/OA filters, retraction flag (`is_retracted`), reconstructed abstracts |
 | `openalex-author "<name>"` | OpenAlex | Author profile: affiliations, works count, citations, h-index, top topics |
 | `semantic-scholar "<query>"` | Semantic Scholar | TL;DR summaries, influential-citation counts, open PDF links |
 | `citations <doi_or_s2_id>` | Semantic Scholar / OpenAlex | Forward citations ("who cited this paper?"); auto-falls back to OpenAlex if rate-limited |
-| `preprints [--server medrxiv\|biorxiv] [--recent-days 30] [--category ...] [--keywords "..."]` | bioRxiv / medRxiv | Browse preprints by date window/category with optional client-side keyword filter |
+| `preprints [--server medrxiv\|biorxiv] [--recent-days 30] [--category ...] [--keywords "..."]` | bioRxiv / medRxiv | Browse preprints by date window/category and apply client-side keyword filtering |
 | `preprint-doi <doi>` | bioRxiv / medRxiv | Full metadata and PDF URL for a specific preprint DOI |
 | `preprints-published [--server medrxiv\|biorxiv] [--recent-days 30]` | bioRxiv / medRxiv | Preprints subsequently published in peer-reviewed journals |
 | `scielo-preprints [--keywords "..."] [--recent-days 60]` | SciELO Preprints | Latin American / Ibero-American preprints (pt/es/en) via OAI-PMH with cross-language, accent-insensitive AND filtering |
@@ -60,7 +60,7 @@ Route queries intelligently, parallelize across databases, deduplicate literatur
 | `who-iris-item <uuid>` | WHO IRIS | Full item record plus direct PDF bitstream download URLs (resolves DSpace 7 `ORIGINAL` bundle) |
 | `arxiv "<query>" [--category stat.ME\|cs.LG\|q-bio] [--sort pub_date]` | arXiv | Biostatistics, causal ML, epidemiology methods, quantitative biology preprints |
 | `doaj "<query>" [--sort pub_date]` | DOAJ | Peer-reviewed open-access journals outside MEDLINE, strong LMIC / global-south coverage |
-| `hal "<query>" [--language fr\|en] [--sort pub_date]` | HAL Open Archive | Francophone and global-health institutional archive (INSERM, IRD, ANRS, Pasteur) |
+| `hal "<query>" [--language fr\|en] [--sort pub_date]` | HAL Open Archive | Francophone and global-health institutional archive (INSERM, IRD, INRAE, ANRS, Pasteur) |
 | `zenodo "<query>" [--type publication\|dataset\|software] [--sort pub_date]` | Zenodo | Study protocols, datasets, statistical code, reports, grey-literature DOIs |
 
 ### Clinical trial registries
@@ -82,7 +82,7 @@ python scripts/lit_screen.py -i results.json \
   --topic "post-discharge mortality in advanced HIV disease" \
   --criterion "is_ahd=Does this study include people with advanced HIV disease (CD4 <200 or WHO stage 3/4)?" \
   --criterion "is_ssa=Is this study conducted in sub-Saharan Africa?" \
-  --out-csv screened.csv --out-json screened.json --summary
+  --out-csv screened.csv --out-json screened.csv --summary
 
 # Or pass a custom Decisions API questions JSON file
 python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv screened.csv --summary
@@ -125,7 +125,7 @@ python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv s
 
 - Run `trials "<query>" --sources clinicaltrials,isrctn --limit 15` (with `--condition` or `--status` when relevant).
 - For a known NCT identifier, run `trial-id <nct_id>` to retrieve primary/secondary outcomes.
-- Keep trial registry records in a distinct section from peer-reviewed journal articles, noting status, phase, enrollment, and whether results are posted.
+- Keep trial registry records in a separate section from peer-reviewed journal articles, noting status, phase, enrollment, and whether results are posted.
 
 ### WHO guidelines & grey literature
 
@@ -166,6 +166,40 @@ State plainly in systematic/scoping review outputs which recommended databases c
 - **SciELO Journals (peer-reviewed):** `search.scielo.org` blocks automated search (HTTP 403); `openalex` (language-filtered) and `doaj` serve as programmatic proxies alongside `scielo-preprints`.
 - **WHO ICTRP:** Programmatic web service is restricted to institutional partners; `trials` covers ClinicalTrials.gov and ISRCTN, while full multi-registry ICTRP checks require the WHO portal.
 - **Commercial / subscription databases:** Embase, Scopus, Web of Science, Cochrane CENTRAL, CINAHL, and PsycINFO require institutional subscriptions/keys (note that Cochrane Reviews are indexed in PubMed and Europe PMC).
+
+---
+
+## Publisher verification safeguards
+
+When using Academic Research Connectors or another browser-based publisher verifier, verify only a small selected set and preserve the discovery packet; do not repeat discovery during verification.
+
+### Validate verification statuses
+
+Treat the connector status as a raw signal, not final proof. Before accepting `article_detail_verified`, require both:
+
+- A valid article page: no CAPTCHA, robot/automated-traffic challenge, security check, service-unavailable message, or other error page.
+- An article-identity match: normalized title or DOI matches the expected record. Do not substitute a similar article.
+
+Store both `raw_connector_status` and `effective_status`. Assign the effective status as follows:
+
+- `article_detail_verified`: valid article page and title/DOI match.
+- `source_blocked`: CAPTCHA, robot, security, or automated-traffic challenge.
+- `source_unavailable`: service-unavailable or other non-article error page.
+- `metadata_mismatch`: valid page, but neither title nor DOI matches.
+- `url_not_allowed`: publisher host is unsupported; do not force verification.
+
+Keep `search_result_page` distinct from detail verification. A visible PDF or OA label is not proof of full-text entitlement or assessment. Report conflicting publisher and API metadata without silently overwriting either source.
+
+### Stop further detail requests for a blocked publisher
+
+On the first CAPTCHA, robot, security, or automated-traffic challenge from a publisher host:
+
+1. Mark the current record `source_blocked` and stop further detail-page requests to that host for the current run.
+2. Mark its remaining selected records `not_attempted_source_blocked`; preserve their existing search-result or API evidence.
+3. Continue verification on other publisher hosts where appropriate.
+4. Do not retry, bypass, or route around the challenge.
+
+In the verification summary, report attempted, verified, blocked, unavailable, mismatched, and not-attempted counts separately. Preserve raw connector statuses for audit, but base claims and coverage totals on effective statuses.
 
 ---
 
