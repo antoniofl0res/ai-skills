@@ -48,11 +48,11 @@ Route queries intelligently, parallelize across databases, deduplicate literatur
 | `europe-pmc-fulltext <pmcid>` | Europe PMC | Full-text XML parsed to clean sections for OA articles |
 | `crossref "<query>" [--filter ...] [--sort ...]` | Crossref | DOI lookup, citation counts, publisher/funder metadata, OA links |
 | `doi <doi>` | Crossref / bioRxiv | Full record for a known DOI (auto-routes `10.1101/` to bioRxiv/medRxiv) |
-| `openalex "<query>" [--filter ...] [--sort ...]` | OpenAlex | 250M+ works, concept/topic mapping, language/OA filters, retraction flag (`is_retracted`), reconstructed abstracts |
+| `openalex "<query>" [--filter ...] [--sort cited\|pub_date]` | OpenAlex | 250M+ works, concept/topic mapping, language/OA filters, retraction flag (`is_retracted`), reconstructed abstracts |
 | `openalex-author "<name>"` | OpenAlex | Author profile: affiliations, works count, citations, h-index, top topics |
 | `semantic-scholar "<query>"` | Semantic Scholar | TL;DR summaries, influential-citation counts, open PDF links |
 | `citations <doi_or_s2_id>` | Semantic Scholar / OpenAlex | Forward citations ("who cited this paper?"); auto-falls back to OpenAlex if rate-limited |
-| `preprints [--server medrxiv\|biorxiv] [--recent-days 30] [--category ...] [--keywords "..."]` | bioRxiv / medRxiv | Browse preprints by date window/category and apply client-side keyword filtering |
+| `preprints [--server medrxiv\|biorxiv] [--recent-days 30] [--category ...] [--keywords "..."]` | bioRxiv / medRxiv | Browse preprints by date window/category with optional client-side keyword filter |
 | `preprint-doi <doi>` | bioRxiv / medRxiv | Full metadata and PDF URL for a specific preprint DOI |
 | `preprints-published [--server medrxiv\|biorxiv] [--recent-days 30]` | bioRxiv / medRxiv | Preprints subsequently published in peer-reviewed journals |
 | `scielo-preprints [--keywords "..."] [--recent-days 60]` | SciELO Preprints | Latin American / Ibero-American preprints (pt/es/en) via OAI-PMH with cross-language, accent-insensitive AND filtering |
@@ -60,7 +60,7 @@ Route queries intelligently, parallelize across databases, deduplicate literatur
 | `who-iris-item <uuid>` | WHO IRIS | Full item record plus direct PDF bitstream download URLs (resolves DSpace 7 `ORIGINAL` bundle) |
 | `arxiv "<query>" [--category stat.ME\|cs.LG\|q-bio] [--sort pub_date]` | arXiv | Biostatistics, causal ML, epidemiology methods, quantitative biology preprints |
 | `doaj "<query>" [--sort pub_date]` | DOAJ | Peer-reviewed open-access journals outside MEDLINE, strong LMIC / global-south coverage |
-| `hal "<query>" [--language fr\|en] [--sort pub_date]` | HAL Open Archive | Francophone and global-health institutional archive (INSERM, IRD, INRAE, ANRS, Pasteur) |
+| `hal "<query>" [--language fr\|en] [--sort pub_date]` | HAL Open Archive | Francophone and global-health institutional archive (INSERM, IRD, ANRS, Pasteur) |
 | `zenodo "<query>" [--type publication\|dataset\|software] [--sort pub_date]` | Zenodo | Study protocols, datasets, statistical code, reports, grey-literature DOIs |
 
 ### Clinical trial registries
@@ -82,7 +82,7 @@ python scripts/lit_screen.py -i results.json \
   --topic "post-discharge mortality in advanced HIV disease" \
   --criterion "is_ahd=Does this study include people with advanced HIV disease (CD4 <200 or WHO stage 3/4)?" \
   --criterion "is_ssa=Is this study conducted in sub-Saharan Africa?" \
-  --out-csv screened.csv --out-json screened.csv --summary
+  --out-csv screened.csv --out-json screened.json --summary
 
 # Or pass a custom Decisions API questions JSON file
 python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv screened.csv --summary
@@ -125,7 +125,7 @@ python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv s
 
 - Run `trials "<query>" --sources clinicaltrials,isrctn --limit 15` (with `--condition` or `--status` when relevant).
 - For a known NCT identifier, run `trial-id <nct_id>` to retrieve primary/secondary outcomes.
-- Keep trial registry records in a separate section from peer-reviewed journal articles, noting status, phase, enrollment, and whether results are posted.
+- Keep trial registry records in a distinct section from peer-reviewed journal articles, noting status, phase, enrollment, and whether results are posted.
 
 ### WHO guidelines & grey literature
 
