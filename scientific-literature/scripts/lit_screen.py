@@ -194,7 +194,19 @@ def write_csv(path: str, screened: List[Dict[str, Any]], questions: Dict[str, An
             writer.writerow(row)
 
 
+def _ensure_utf8_stdio() -> None:
+    """Force UTF-8 stdout/stderr so non-ASCII JSON never crashes on Windows cp1252 consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        encoding = (getattr(stream, "encoding", "") or "").lower().replace("-", "")
+        if encoding != "utf8":
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main() -> int:
+    _ensure_utf8_stdio()
     parser = argparse.ArgumentParser(
         description="Screen scientific literature JSON from lit_search.py using gemini-decision-2."
     )

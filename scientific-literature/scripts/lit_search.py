@@ -1641,7 +1641,19 @@ def multi_search(
 # CLI
 # ---------------------------------------------------------------------------
 
+def _ensure_utf8_stdio() -> None:
+    """Force UTF-8 stdout/stderr so non-ASCII JSON never crashes on Windows cp1252 consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        encoding = (getattr(stream, "encoding", "") or "").lower().replace("-", "")
+        if encoding != "utf8":
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main() -> None:
+    _ensure_utf8_stdio()
     parser = argparse.ArgumentParser(description="Multi-database scientific literature and trial registry search CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
