@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Produce a concise, cold-start-ready session handoff brief summarizing asks, verified findings, actions executed vs. not executed, ruled-out paths, artifacts, and prioritized pending points / next steps. Use whenever the user types "/handoff" or asks to hand off, wrap up, pause, summarize a session for later, prepare a resume prompt, or transfer work to a new chat, agent, or collaborator. Also trigger automatically when loop-engineering exits on a boundary/stall or a multi-step session ends with unresolved pending items or blocked actions. Do NOT trigger for short single-turn Q&A with nothing to resume, document/paper synthesis (evidence-distiller), pre-action risk gating (preflight), mid-run stall recovery (loop-engineering), or post-execution defect auditing (stress-test).
+description: Produce a concise, cold-start-ready session handoff brief summarizing asks, verified findings, actions executed vs. not executed, ruled-out paths, artifacts, and prioritized pending points / next steps. By default, writes a dated Markdown handoff report to the active workspace/project folder (falling back to `OneDrive - MSF\Documents\Claude\handoffs\`) unless the user asks for chat-only or another location. Use whenever the user types "/handoff" or asks to hand off, wrap up, pause, summarize a session for later, prepare a resume prompt, or transfer work to a new chat, agent, or collaborator. Also trigger automatically when loop-engineering exits on a boundary/stall or a multi-step session ends with unresolved pending items or blocked actions. Do NOT trigger for short single-turn Q&A with nothing to resume, document/paper synthesis (evidence-distiller), pre-action risk gating (preflight), mid-run stall recovery (loop-engineering), or post-execution defect auditing (stress-test).
 ---
 # Handoff
 
@@ -48,20 +48,38 @@ a 4-turn session.
 
 | Profile | When to use | Target length | Sections to include |
 |---|---|---|---|
-| **Quick** | Focused session (<10 turns), few artifacts, clear next step | 150-350 words | Header, Asks & Status, Key Findings (verified vs. unverified), Executed vs. Not Executed, Pending & Next Steps (plus optional 1-2 line Resume Prompt) |
+| **Quick** | Focused session (<10 turns), few artifacts, clear next step | 150-350 words | Header, Asks & Status, Key Findings (verified vs. unverified), Executed vs. Not Executed, Pending & Next Steps (plus 1-2 line Resume Prompt) |
 | **Full** | Deep/Marathon session (10+ calls), multi-file workspace, blocked mid-flight, or cross-agent transfer | 350-750 words | All Quick sections + Ruled Out / Dead Ends, Artifacts & State, and a copy-paste Resume Prompt |
 
 ## Output default and escape hatch
 
-- **Default:** Emit the handoff directly in chat as clean, copy-paste-ready
-  Markdown so the user can drop it into a new session immediately.
+- **Default (write report to folder + brief chat reply):**
+  - **Target folder:** Active workspace/project directory for the session. If
+    there is no active workspace/project folder, fall back to
+    `C:\Users\Antonio Flores\OneDrive - MSF\Documents\Claude\handoffs\` (create
+    the directory if missing; never write to local non-synced
+    `C:\Users\Antonio Flores\Documents\`).
+  - **Filename:** `HANDOFF_YYYY-MM-DD_<short-descriptive-title>.md` using a
+    concise 2-5 word lowercase hyphenated slug of the session topic (for
+    example, `HANDOFF_2026-12-27_ahd-reorg-phase3.md`). Never clobber an
+    existing handoff file; if that filename already exists, append `-2`, `-3`,
+    etc. before `.md`.
+  - **Chat reply:** After writing the file, keep the chat response concise:
+    provide the saved file path (as a clickable link when supported), a 1-line
+    status summary, and the copy-paste-ready **Resume Prompt** from Section 7 so
+    the user can immediately resume in a new chat without opening the file.
 - **Language:** Match the user's conversation language (or an explicitly
   requested target language) for prose and template headings; keep file paths,
-  code/repo identifiers, and the `[Unverified]` status tag consistent.
-- **Escape hatch:** If the user asks to save the handoff to a file (or a
-  Marathon workspace session benefits from persistent disk state), write
-  `HANDOFF.md` in the workspace (or the requested format/location) and keep the
-  chat reply to a brief pointer.
+  filenames, code/repo identifiers, and the `[Unverified]` status tag
+  consistent.
+- **Escape hatches / Overrides:**
+  - **Chat-only:** If the user explicitly requests chat-only output (for
+    example, "in chat", "no file", or "don't save to disk") or the runtime has
+    no writable filesystem access, emit the full handoff brief directly in chat
+    as clean, copy-paste-ready Markdown (noting when file writing was skipped
+    due to environment constraints).
+  - **Custom target:** If the user specifies another directory, filename (for
+    example, a single rolling `HANDOFF.md`), or format, honor that override.
 
 ## Workflow
 
@@ -147,14 +165,14 @@ priority-ordered.
 2. [Subsequent step]
 3. [Subsequent step]
 
-## 7. Resume Prompt (Full mode; optional 1-2 line / ~25-45 word version in Quick mode when continuing immediately in a fresh chat, staying within the 350-word cap)
+## 7. Resume Prompt (1-2 lines / ~25-45 words in Quick mode, staying within the 350-word cap; full version in Full mode)
 
-> Continue [topic]. Context: [2-3 sentences of verified state + exact artifact paths/links]. Already ruled out: [dead ends]. Do not repeat [executed actions]. Start with: [immediate next move].
+> Continue [topic]. Context: [2-3 sentences of verified state + exact artifact paths/links]. Handoff file: [saved path; omit in chat-only mode]. Already ruled out: [dead ends]. Do not repeat [executed actions]. Start with: [immediate next move].
 ```
 
 ### Step 3 - Self-check before delivering
 
-Verify five invariants before emitting the handoff:
+Verify six invariants before delivering the handoff:
 
 - **Cold-start test:** Could a fresh agent with zero access to this transcript
   execute the immediate next move without asking what happened?
@@ -166,6 +184,10 @@ Verify five invariants before emitting the handoff:
   the brief.
 - **Signal-to-noise:** Short enough to scan in under 60 seconds; no raw tool
   logs, redundant prose, or play-by-play narration.
+- **File written & non-destructive:** Unless chat-only was requested or disk is
+  unavailable, the report is saved to the resolved folder under a non-clobbering
+  `HANDOFF_YYYY-MM-DD_<short-descriptive-title>.md` filename, and the chat reply
+  contains the saved path plus the Resume Prompt.
 
 ## Gotchas
 

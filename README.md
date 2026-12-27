@@ -56,7 +56,7 @@ ai-skills/
 | [`stress-test`](stress-test/SKILL.md) | Adversarial post-execution quality verification for completed drafts, analyses, code, or agent outputs across six targeted attack profiles. | — |
 | [`loop-engineering`](loop-engineering/SKILL.md) | Self-applied heuristics for long agent runs (10+ tool calls): exit contracts, stall detection, and structured failure recovery. | — |
 | [`graph-mapping`](graph-mapping/SKILL.md) | Decompose complex multi-step, branching, or parallel workflows into explicit directed graphs (DAGs) with typed nodes, routing predicates, and verified edge contracts. | — |
-| [`handoff`](handoff/SKILL.md) | Produce a concise, cold-start-ready session handoff brief (asks, verified vs. unverified findings, executed vs. deferred actions, dead ends, artifacts, and resume prompt). | — |
+| [`handoff`](handoff/SKILL.md) | Produce a concise, cold-start-ready session handoff brief (writes a dated Markdown report to the workspace or fallback handoffs folder by default unless chat-only is requested). | — |
 | [`skill-creator`](skill-creator/SKILL.md) | Author, evaluate, benchmark, and optimize skills and their triggering descriptions. | — |
 | [`consolidate-memory`](consolidate-memory/SKILL.md) | Reflective pass over agent memory files to merge duplicates, fix stale facts, and prune the index. | — |
 | [`setup-cowork`](setup-cowork/SKILL.md) | Guided Cowork onboarding workflow (role, plugins, connectors, first skill). | — |
