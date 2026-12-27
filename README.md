@@ -1,6 +1,6 @@
 # AI Skills
 
-A personal library of **31 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
+A personal library of **32 modular AI agent skills** designed for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Antigravity](https://antigravity.google/), covering scientific literature synthesis, global health data APIs, document and video production, multi-engine orchestration, and workflow automation.
 
 Each skill lives in its own directory with a `SKILL.md` specification (YAML frontmatter + instructions) and, where applicable, bundled `scripts/` and `references/`.
 
@@ -75,6 +75,7 @@ ai-skills/
 
 | Skill | Description | Bundled Assets |
 | :--- | :--- | :--- |
+| [`lean-certify`](lean-certify/SKILL.md) | Proof-carrying Lean 4 certification gate contract for R/Python analysis outputs: dependency-free state-machine mirror, universal invariants, adversarial bug injection, crash-safe exit codes, QA-report template (references `pc_prep`/`pc_tte`). | — |
 | [`mylearning`](mylearning/SKILL.md) | Capture learned concepts as bite-sized, interactive, single-file HTML reference pages and register them on a local library index. | — |
 | [`learn`](learn/SKILL.md) | Socratic tutoring and conceptual explanation mode focused on building durable mental models. | — |
 | [`mcp-builder`](mcp-builder/SKILL.md) | Guide for designing and building Model Context Protocol (MCP) servers in Python (FastMCP) or Node/TypeScript. | — |
