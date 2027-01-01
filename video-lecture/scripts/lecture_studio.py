@@ -44,6 +44,17 @@ GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-lite-tts",
 ]
 
+SCENE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def validate_scene_id(sid) -> str:
+    """Ensure scene IDs are safe single-segment filename stems (no path traversal or quotes)."""
+    if not isinstance(sid, str) or not SCENE_ID_RE.fullmatch(sid) or ".." in sid:
+        raise ValueError(
+            f"Invalid scene id {sid!r}: must match ^[A-Za-z0-9][A-Za-z0-9._-]*$ and must not contain '..'."
+        )
+    return sid
+
 
 class RateLimitError(Exception):
     """Raised when a TTS API endpoint exceeds its rate or quota limit (HTTP 429)."""
@@ -204,7 +215,6 @@ class GeminiTTSProvider:
 
     def _call_model(self, model: str, text: str, retries: int = 3) -> tuple:
         url_clean = f"{self.BASE_URL}/{model}:generateContent"
-        url = f"{url_clean}?key={self.api_key}"
         payload = json.dumps({
             "contents": [{"parts": [{"text": self.style_prompt + text}]}],
             "generationConfig": {
@@ -215,7 +225,14 @@ class GeminiTTSProvider:
 
         for attempt in range(retries):
             self.limiter.wait()
-            req = urllib_request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            req = urllib_request.Request(
+                url_clean,
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": self.api_key,
+                },
+            )
             try:
                 with urllib_request.urlopen(req, timeout=90) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
@@ -383,6 +400,10 @@ def cmd_validate_spec(args):
     seen_ids = set()
     for idx, sc in enumerate(scenes):
         sid = sc.get("id", f"index_{idx}")
+        try:
+            sid = validate_scene_id(sid)
+        except ValueError as e:
+            errors.append(str(e))
         if sid in seen_ids:
             errors.append(f"Duplicate scene id '{sid}'.")
         seen_ids.add(sid)
@@ -448,6 +469,8 @@ def cmd_synthesize(args):
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     meta = spec.get("meta", {})
     scenes = spec.get("scenes", [])
+    for sc in scenes:
+        validate_scene_id(sc.get("id"))
     work_dir = Path(args.work_dir)
     audio_dir = work_dir / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
@@ -668,9 +691,10 @@ def cmd_preview(args):
             merged["section_tag"] = spec_by_id[sm["id"]].get("section_tag", "")
         base, layers = _dispatch_scene(merged, idx, len(scenes), engine, custom_builders)
         frame = _render_frame(base, layers, merged["duration_s"] * 0.94)
-        out_png = preview_dir / f"{merged['id']}_preview.png"
+        sid = validate_scene_id(merged.get("id"))
+        out_png = preview_dir / f"{sid}_preview.png"
         Image.fromarray(frame).save(str(out_png))
-        rendered.append({"scene_id": merged["id"], "preview_png": str(out_png.resolve())})
+        rendered.append({"scene_id": sid, "preview_png": str(out_png.resolve())})
         del base, layers
         gc.collect()
 
@@ -710,7 +734,7 @@ def cmd_render(args):
             merged["title"] = spec_by_id[sm["id"]]["title"]
             merged["section_tag"] = spec_by_id[sm["id"]].get("section_tag", "")
 
-        sid = merged["id"]
+        sid = validate_scene_id(merged.get("id"))
         n_frames = max(1, int(round(merged["duration_s"] * fps)))
         seg_path = seg_dir / f"{sid}.mp4"
         seg_files.append(seg_path)
@@ -754,7 +778,10 @@ def cmd_render(args):
         gc.collect()
 
     concat_txt = seg_dir / "concat.txt"
-    concat_txt.write_text("".join(f"file '{p.resolve()}'\n" for p in seg_files), encoding="utf-8")
+    def _escape_concat_path(p: Path) -> str:
+        return str(p.resolve()).replace("'", "'\\''")
+
+    concat_txt.write_text("".join(f"file '{_escape_concat_path(p)}'\n" for p in seg_files), encoding="utf-8")
 
     mp4_out = Path(args.mp4_out)
     mp4_out.parent.mkdir(parents=True, exist_ok=True)

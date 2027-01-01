@@ -65,9 +65,9 @@ a 4-turn session.
 - **Default (write report to folder + brief chat reply):**
   - **Target folder:** Active workspace/project directory for the session. If
     there is no active workspace/project folder, fall back to
-    `C:\Users\Antonio Flores\OneDrive - MSF\Documents\Claude\handoffs\` (create
+    `%USERPROFILE%\OneDrive - MSF\Documents\Claude\handoffs\` (create
     the directory if missing; never write to local non-synced
-    `C:\Users\Antonio Flores\Documents\`).
+    `%USERPROFILE%\Documents\`).
   - **Filename:** `HANDOFF_YYYY-MM-DD_<short-descriptive-title>.md` using a
     concise 2-5 word lowercase hyphenated slug of the session topic (for
     example, `HANDOFF_2026-12-27_ahd-reorg-phase3.md`). Never clobber an

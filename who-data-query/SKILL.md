@@ -16,12 +16,12 @@ A complete workflow and CLI toolkit for retrieving authoritative global health d
 
 ## Bundled CLI Tool (`scripts/who_query.py`)
 
-Use the bundled zero-dependency Python CLI at `C:\Users\Antonio Flores\.claude\skills\who-data-query\scripts\who_query.py`.
+Use the bundled zero-dependency Python CLI at `~/.claude/skills/who-data-query/scripts/who_query.py`.
 - **Progressive Disclosure Rule:** Execute `who_query.py` directly via CLI commands; **do NOT read `scripts/who_query.py` into context** (its flags and behaviors are fully documented below), and only read `references/who_apis_catalog.md` if a required table or indicator code is not already listed in this file.
 - **Batching Rule:** When extracting multiple tables or writing custom CSV schemas, run one quick CLI check or write a single self-contained Python script that fetches all required endpoints in one execution rather than making 10+ sequential shell calls.
 
 ```powershell
-$cli = "C:\Users\Antonio Flores\.claude\skills\who-data-query\scripts\who_query.py"
+$cli = "$env:USERPROFILE\.claude\skills\who-data-query\scripts\who_query.py"
 
 # 1. Search the 3,092 GHO indicators by keyword
 python $cli gho-search "life expectancy"

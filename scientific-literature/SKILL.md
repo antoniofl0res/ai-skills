@@ -89,7 +89,7 @@ python scripts/lit_screen.py -i results.json --questions rubric.json --out-csv s
 ```
 
 - Routes every paper into **`AUTO-INCLUDE`**, **`HUMAN-REVIEW`**, or **`AUTO-EXCLUDE`** using configurable probability/confidence/score thresholds (`--include-prob`, `--exclude-prob`, `--min-confidence`, `--include-score`, `--exclude-score`).
-- Transport, retries, and routing delegate to the shared **`decision-gate`** CLI (`C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py`). For Stage 2 full-text PDF eligibility screening, run `decide.py files <pdf_dir> --resolution medium --questions stage2_rubric.json`.
+- Transport, retries, and routing delegate to the shared **`decision-gate`** CLI (`~/.claude/skills/decision-gate/scripts/decide.py`). For Stage 2 full-text PDF eligibility screening, run `decide.py files <pdf_dir> --resolution medium --questions stage2_rubric.json`.
 - **2-stage abstract enrichment:** If `summary.human_review_missing_abstract > 0`, fetch missing abstracts via `lit_search.py pubmed-meta` / `doi` **only** for those `HUMAN-REVIEW` items and re-screen.
 
 **When to prefer PubMed over Europe PMC:**

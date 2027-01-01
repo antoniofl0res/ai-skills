@@ -1,2 +1,6 @@
 # Claude Code session/cache files
 *.session
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]

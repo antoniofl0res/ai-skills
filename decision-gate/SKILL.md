@@ -5,14 +5,14 @@ description: Batch-screen, classify, or triage >10 items (papers, emails, PDFs, 
 
 # Decision gate
 
-Use this skill for high-volume, closed-ended classification, screening, or routing (>10 items) before calling generative LLMs. It runs `gemini-decision-2` via the zero-dependency Python CLI at `C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py` (**0 output tokens**, ~\$0.10 / 1M input tokens, ~500 ms/item in parallel).
+Use this skill for high-volume, closed-ended classification, screening, or routing (>10 items) before calling generative LLMs. It runs `gemini-decision-2` via the zero-dependency Python CLI at `~/.claude/skills/decision-gate/scripts/decide.py` (**0 output tokens**, ~\$0.10 / 1M input tokens, ~500 ms/item in parallel).
 
 Execute `scripts/decide.py` directly — do not read its source into context unless debugging.
 
 ## Commands
 
 ```powershell
-$dg = "C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py"
+$dg = "$env:USERPROFILE\.claude\skills\decision-gate\scripts\decide.py"
 
 # 1. List bundled rubric presets
 python $dg presets

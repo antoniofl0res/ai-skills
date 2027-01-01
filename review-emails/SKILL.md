@@ -1,4 +1,4 @@
-﻿---
+---
 name: review-emails
 description: Pull Outlook emails and calendar meetings via COM, triage them, and produce a sitrep (HTML + tasks.json + report.json). Output folder defaults to Downloads/Weekly report/ but is overridable via REVIEW_EMAILS_DIR env var. Default interval is 1 day (26 h window). Pass a number or "weekly" to change: /review-emails 7 or /review-emails weekly.
 ---
@@ -68,7 +68,7 @@ authoritative and HTML is ignored.
 ## Step 2 â€” Extract emails and meetings (past period)
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Users\Antonio Flores\.claude\skills\review-emails\scripts\Get-EmailDigest.ps1" -DaysBack $DaysBack -MaxBodyLength 300
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\review-emails\scripts\Get-EmailDigest.ps1" -DaysBack $DaysBack -MaxBodyLength 300
 ```
 
 If output still exceeds 150 KB, add `-MaxEmails 100 -MaxBodyLength 200` and note truncation
@@ -142,7 +142,7 @@ these alongside the calendar items in Coming Up.
 When `InboxCount > 10` and `GEMINI_API_KEY` is set, save Step 2's JSON digest to `$dir\_digest_raw.json` and run:
 
 ```powershell
-python "C:\Users\Antonio Flores\.claude\skills\decision-gate\scripts\decide.py" batch -i "$dir\_digest_raw.json" --preset emails --out-json "$dir\_triage.json" --summary
+python "$env:USERPROFILE\.claude\skills\decision-gate\scripts\decide.py" batch -i "$dir\_digest_raw.json" --preset emails --out-json "$dir\_triage.json" --summary
 ```
 
 - `Sent Items` bypass automatically as `SENT-KEEP` (0 tokens).
