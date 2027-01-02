@@ -44,7 +44,7 @@ ai-skills/
 | [`pdf`](pdf/SKILL.md) | Read/extract text and tables, merge, split, rotate, watermark, fill forms, OCR, and generate PDF files. | — |
 | [`pptx`](pptx/SKILL.md) | Create, parse, edit, and style PowerPoint (`.pptx`) slide decks and presentations. | — |
 | [`xlsx`](xlsx/SKILL.md) | Create, read, edit, clean, format, and chart spreadsheets (`.xlsx`, `.xlsm`, `.csv`, `.tsv`) with zero formula errors. | — |
-| [`video-lecture`](video-lecture/SKILL.md) | Narrated instructional video lecture packages and 1080p MP4 explainers: Deck Mode, Animated Slide MP4 CLI Mode, and Cinema MP4 Mode with dual-text audio mastering, synced `.srt`/`.md`, and QA gates. | `scripts/lecture_studio.py`, `scripts/gfx_engine.py`, `references/spec_schema.md`, `references/custom_scenes_example.py` |
+| [`video-lecture`](video-lecture/SKILL.md) | Narrated instructional video lecture packages and 1080p MP4 explainers via one unified CLI across Deck, Animated Slide MP4, and Cinema MP4 modes with `-16 LUFS` mastering, synced `.srt`/`.md`, caching, and QA gates. | `scripts/lecture_studio.py`, `scripts/audio_pipeline.py`, `scripts/gfx_engine.py`, `scripts/cinema_engine.py`, `references/spec_schema.md`, `references/custom_scenes_example.py` |
 
 ### Agent Orchestration, Safety & Meta-Skills
 

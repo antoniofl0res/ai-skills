@@ -15,15 +15,21 @@ This reference documents the JSON input specification consumed by `scripts/lectu
     "module": "Module 01",
     "year": "2027",
     "language": "en",
-    "surtitles_lang_code": "eng",
+    "subtitles_lang_code": "eng",
     "theme": "editorial-crimson",
     "voice": "Aoede",
-    "style_prompt": "Narrate clearly and warmly at a natural university lecture pace: "
+    "default_speaker": "narrator",
+    "style_prompt": "Narrate clearly and warmly at a natural university lecture pace: ",
+    "lexicon": {
+      "SQL": "sequel",
+      "OpenAI": {"spoken": "Open A I", "case_sensitive": true, "leak_check": true}
+    }
   },
   "scenes": [
     {
       "id": "S01",
       "act": 0,
+      "speaker": "narrator",
       "section_tag": "MODULE 01 · INTRODUCTION",
       "title": "Why simulate before analyzing real data?",
       "visual_type": "cover",
@@ -53,8 +59,18 @@ This reference documents the JSON input specification consumed by `scripts/lectu
 | `subtitles_lang_code` | No | 3-letter ISO-639-2 code for MP4 soft subtitle track (`"eng"`, `"por"`, `"spa"`). Defaults to `"eng"`. |
 | `theme` | No | Built-in palette name (`editorial-crimson`, `academic-slate`, `ocean-teal`, `forest-sage`, `monochrome-ink`) or custom hex dict (see below). |
 | `voice` | No | Narrator voice name (`Aoede`, `Kore`, `Puck`, `Charon` for Gemini; `alloy`, `nova`, `onyx` for OpenAI; `en-US-AriaNeural` for `edge-tts`). |
+| `default_speaker` | No | Default speaker ID used for opt-in `--match-timbre` grouping when a scene omits `speaker`. Defaults to `"narrator"`. |
 | `style_prompt` | No | Prosody/persona instruction prepended for instruction-aware TTS models (Gemini / `gpt-4o-mini-tts`). |
+| `lexicon` | No | Optional map of display term → spoken override (string or `{"spoken", "case_sensitive", "leak_check"}`). Applied only to TTS text in a single longest-match-first pass. |
 | `acts_count` | No | Number of progress indicator dots in the slide footer (default `5`; set `0` to hide). |
+
+### Beat Text Fields (`scenes[].beats[]`)
+
+Canonical keys are **`tts`** (spoken prose sent to TTS) and **`sub`** (clean subtitle cue text). Aliases **`tts_text`** (fallback for `tts`) and **`display_text`** (preferred clean prose for `.md` scripts, falling back to `sub`) are also accepted, though `validate-spec` emits a gentle warning when aliases are used. Raw `tts` text is never written into `.md` scripts.
+
+### Optional Scene-Level `speaker`
+
+Set `"speaker": "host"` / `"speaker": "guest"` on individual scenes in two-speaker dialogues so opt-in `--match-timbre` never matches spectral centroids across different voices.
 
 ### Custom Theme Override (`meta.theme` as Object)
 
@@ -270,3 +286,62 @@ Numbered stack of 3–6 key takeaways on the left paired with 1–2 resource/exe
   ]
 }
 ```
+
+---
+
+## Cinema MP4 `visual_type` Layouts (Tier 2B)
+
+Cinema scenes can be mixed freely with declarative slide scenes inside the same `lecture.json`. All Cinema scenes use independent cuts (`transition: "cut"`) and are conformed to an identical H.264/BT.709/`timescale` profile so `-f concat -c:v copy` remains lossless. Relative asset paths resolve relative to the `lecture.json` directory first, then the current working directory.
+
+### 9. `cinema_still`
+High-resolution still image with subpixel inverse-affine Ken Burns motion (`opencv-python-headless` `WARP_INVERSE_MAP` with exact-match Pillow `AFFINE` `BICUBIC` fallback), EXIF orientation normalization, cover-fit pan clamping, and an optional timed lower-third scrim overlay (rendered in Pillow, never FFmpeg `drawtext`).
+```json
+"visual_type": "cinema_still",
+"layout": {
+  "image": "assets/clinic_exterior.png",
+  "ken_burns": {
+    "zoom_start": 1.00,
+    "zoom_end": 1.08,
+    "pan_x_start": -0.20,
+    "pan_x_end": 0.20,
+    "pan_y_start": 0.00,
+    "pan_y_end": -0.05,
+    "easing": "ease_in_out"
+  },
+  "scrim": {
+    "eyebrow": "FIELD EVIDENCE",
+    "title": "Outpatient clinic enrollment site",
+    "subtitle": "Cohort baseline recruitment, 2024–2026",
+    "start_s": 0.35,
+    "end_s": 5.5,
+    "persistent": false
+  }
+}
+```
+*(Set `"scrim": false` to omit the lower-third overlay. Setting `"persistent": true` raises the scrim bottom margin to avoid overlapping soft subtitles.)*
+
+### 10. `static_visual`
+Pixel-locked native `1920×1080` Python chart, map, or diagram PNG with zero pan/zoom. Un-overlaid stills encode directly via `ffmpeg -loop 1 -frames:v` without rawvideo IPC overhead.
+```json
+"visual_type": "static_visual",
+"layout": {
+  "image": "charts/hazard_curves.png",
+  "strict_1080p": true,
+  "background": "#FFFFFF",
+  "scrim": false
+}
+```
+*(Set `"strict_1080p": false` only if intentionally letterboxing/padding a non-1080p source asset.)*
+
+### 11. `motion_clip`
+Short pre-rendered video clip (`.mp4`, `.mov`, `.webm`, `.mkv`) conformed to `1920×1080`, target `fps`, `yuv420p`, `bt709`, and `setsar=1`.
+```json
+"visual_type": "motion_clip",
+"layout": {
+  "clip": "clips/simulation_loop.mp4",
+  "fit": "cover",
+  "on_short": "clone",
+  "start_offset_s": 0.0
+}
+```
+*(`fit`: `"cover"` or `"contain"`; `on_short`: `"clone"` holds the final frame or `"loop"` repeats the clip to match the scene's audio duration.)*
